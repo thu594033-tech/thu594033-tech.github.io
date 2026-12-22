@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="AAB7pEeCpGzKMyAPCMgk1e">
+<head data-page-node-id="Qy6IdxCB3S8LZg8HslM7Qx">
+<meta charset="UTF-8" data-page-node-id="39FsxFjxFtYHqwbPyEwpDf">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="AWcl1jRkiJaPbx9dZgX6td">
+<title>Tessa · 大模型工程方向的猎头</title>
+<meta name="description" content="做大模型工程方向的猎头，主要看 Agent 工程、AI Infra、训练推理与数据评测。聊聊你负责哪一段、卡在哪。" data-page-node-id="JPgWnmjpox6h9mTWyFKgFw">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" data-page-node-id="OkWobV49J88IKRd3O2sdnO">
+<link rel="stylesheet" href="assets/site.css" data-page-node-id="Y8RlC8cBLyBuWMvKz0gpqX">
+</head>
+<body data-page-node-id="Q65NL8rEAC4NjsyL0Lwjfy">
+
+<svg class="sticker-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" data-page-node-id="06E2tAnDVAcAeXlzWdVVwQ">
+  <symbol id="st-sun" viewBox="0 0 100 100" data-page-node-id="P2JIyW8AIQ9n3WXyw1cScV">
+    <rect x="10" y="14" width="80" height="72" rx="9" fill="var(--sticker-paper, #FFFFFF)" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.6" data-page-node-id="K2R0eAc3kPOIQPUQwdT0qm"/>
+    <path d="M24 75 V28 M24 75 H84" fill="none" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="2" stroke-dasharray="3 4" opacity=".5" data-page-node-id="x1cAe8AvDYx863voY7gxAZ"/>
+    <path d="M26 34 C38 36 42 52 54 57 C66 62 72 67 82 69" fill="none" stroke="var(--sticker-accent, #E9A23B)" stroke-width="4.2" stroke-linecap="round" data-page-node-id="GYUA6BGw2Z4sRhascizCV2"/>
+    <circle cx="82" cy="69" r="3.4" fill="var(--sticker-accent, #E9A23B)" data-page-node-id="hdpRPnxRNXI9e472yUAwlM"/>
+    <path d="M24 22 H44" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="2.4" opacity=".4" stroke-linecap="round" data-page-node-id="FaWcyvzLtFMUkA0iOp1MA2"/>
+  </symbol>
+  <symbol id="st-cloud" viewBox="0 0 100 100" data-page-node-id="uyufP89BRvqlEySrgyNlgI">
+    <g fill="var(--sticker-paper, #FFFFFF)" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.2" stroke-linejoin="round" data-page-node-id="YbL0G1v9xf8w44YGHfz1U3">
+      <rect x="20" y="30" width="58" height="56" rx="5" transform="rotate(-9 49 58)" data-page-node-id="xIygnAOiuxMaWNNbSrh6hw"/>
+      <rect x="26" y="24" width="58" height="56" rx="5" transform="rotate(6 55 52)" data-page-node-id="qjuFqHRwJDaZe07BdOLTct"/>
+    </g>
+    <g stroke="var(--sticker-ink, #7A3E5C)" stroke-width="2.4" stroke-linecap="round" opacity=".55" data-page-node-id="5xPtVQfGxwTsiZTdGTj86q">
+      <path d="M36 40 H68" data-page-node-id="SHVXkka87C9ChKs6gSGjBa"/><path d="M36 50 H62" data-page-node-id="MyDdBGywaBPGCc2ZucwHgO"/><path d="M36 60 H70" data-page-node-id="7I3sHDIjmpWinCIZZgNk1o"/>
+    </g>
+    <path d="M74 24 L84 24 L84 34 Z" fill="var(--sticker-accent, #E9A23B)" opacity=".85" data-page-node-id="LSl1xKVMpDKOFFMFiThGyC"/>
+  </symbol>
+  <symbol id="st-star" viewBox="0 0 100 100" data-page-node-id="hEc9bhUkvVr2VZgjwbkGCi">
+    <g fill="var(--sticker-paper, #FFFFFF)" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.2" data-page-node-id="dWEgnwW7rnDl3BdkghOZba">
+      <rect x="8" y="38" width="20" height="24" rx="4" data-page-node-id="ZI2AmrF42F5ezvGsyhICRm"/>
+      <rect x="32" y="38" width="20" height="24" rx="4" data-page-node-id="dD6PLhXEVcOx9MTss4EtvU"/>
+      <rect x="56" y="38" width="20" height="24" rx="4" fill="var(--sticker-accent, #E9A23B)" data-page-node-id="XDfnJkhzOCtwLbi7WWa8LE"/>
+      <rect x="80" y="38" width="16" height="24" rx="4" data-page-node-id="IiK7CbXLL8sD7Cq290UmHF"/>
+    </g>
+    <g fill="var(--sticker-ink, #7A3E5C)" opacity=".5" data-page-node-id="AArhUoEwEyOc6GC6QMfwNB">
+      <circle cx="18" cy="50" r="2" data-page-node-id="fUnJZk5cosPQtXzILdYU0B"/><circle cx="42" cy="50" r="2" data-page-node-id="LknAchNwc7CuY3JxExBik9"/><circle cx="88" cy="50" r="2" data-page-node-id="il1hjXlhW5VBLRo4YI14lD"/>
+    </g>
+    <path d="M12 74 H88" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="2.2" stroke-dasharray="4 5" opacity=".45" data-page-node-id="HRpZTwE1kdd90eJrlAh4fP"/>
+  </symbol>
+  <symbol id="st-sprout" viewBox="0 0 100 100" data-page-node-id="2QCYkWg3xkYVWhD4JzRAK1">
+    <g fill="none" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="2.6" opacity=".6" data-page-node-id="JPI9R3oB2cMKnPIomjmL4W">
+      <path d="M28 30 L50 50 L72 30 M28 70 L50 50 L72 70 M50 50 V82" data-page-node-id="xXpJCLc2pZWfozqemRlPfC"/>
+    </g>
+    <g fill="var(--sticker-paper, #FFFFFF)" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.2" data-page-node-id="MFxRxFUltVDxUbOZGPYRog">
+      <circle cx="26" cy="27" r="8" data-page-node-id="EZtBV6OQ1AAV82a3taCc5B"/><circle cx="74" cy="27" r="8" data-page-node-id="NXh0PcA8uhSqSi4aEeyu1O"/>
+      <circle cx="26" cy="73" r="8" data-page-node-id="Cyxxi5GDGGojCcTSBDzHu7"/><circle cx="74" cy="73" r="8" data-page-node-id="luzwLPGxfBE09UEO4XGAoV"/>
+      <circle cx="50" cy="50" r="9" fill="var(--sticker-accent, #E9A23B)" data-page-node-id="z0i8iLRdPLZ66BnIgd1i5u"/>
+    </g>
+  </symbol>
+  <symbol id="st-dino" viewBox="0 0 100 100" data-page-node-id="Gfem0dcKLKSqiBxLiuYTBm">
+    <rect x="12" y="58" width="76" height="30" rx="5" fill="var(--sticker-paper, #FFFFFF)" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.4" data-page-node-id="o01UO3O32DUmvjKI3iz7gk"/>
+    <path d="M20 74 H80" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="2" opacity=".45" data-page-node-id="stmCXzNCyUBoECRQ8bP7OG"/>
+    <g fill="var(--sticker-accent, #E9A23B)" data-page-node-id="QPkEG1SFzH0ADECIBwoI2i"><circle cx="24" cy="66" r="2.6" data-page-node-id="UOMChDruVh1TlkaNWEbnDA"/><circle cx="33" cy="66" r="2.6" data-page-node-id="F5n4MQlsWPqAzPgPEJc4sq"/></g>
+    <path d="M24 58 C20 44 28 34 42 34 C56 34 66 42 68 56" fill="var(--sticker-paper, #FFFFFF)" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.4" stroke-linejoin="round" data-page-node-id="wyQhdyGL5pP1I8lEexDsWd"/>
+    <path d="M68 52 C82 46 88 52 82 60 C79 63 75 61 74 58" fill="none" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.2" stroke-linecap="round" data-page-node-id="kJIBvQ4DYA09J0Uxdf8OKb"/>
+    <circle cx="44" cy="34" r="13" fill="var(--sticker-paper, #FFFFFF)" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.4" data-page-node-id="4ZW6mKWA1LLOEO0Snh5yce"/>
+    <path d="M35 25 L34 16 L43 22 M53 22 L60 16 L58 26" fill="none" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.2" stroke-linejoin="round" data-page-node-id="PMAYfKR8x3jIy1dALBCLBq"/>
+    <path d="M38 35 Q41 38 44 35 M48 35 Q51 38 54 35" fill="none" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="2.2" stroke-linecap="round" data-page-node-id="AuLsh01R7Rb0K5empwjo2B"/>
+    <circle cx="46" cy="41" r="2" fill="var(--sticker-accent, #E9A23B)" data-page-node-id="i5CVb9dIGmQ3jvDtSClpNh"/>
+  </symbol>
+  <symbol id="st-crayon" viewBox="0 0 100 100" data-page-node-id="3OEWwKDp7BOZzPC3ZmbDXo">
+    <path d="M18 16 H70 L84 30 V82 H18 Z" fill="var(--sticker-paper, #FFFFFF)" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.4" stroke-linejoin="round" data-page-node-id="rcY97LcJM82x9fvvEcIqou"/>
+    <path d="M70 16 V30 H84" fill="var(--sticker-accent, #E9A23B)" opacity=".8" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="2.6" stroke-linejoin="round" data-page-node-id="btRSUayKU88uPp6J2qQ6ZC"/>
+    <g stroke="var(--sticker-ink, #7A3E5C)" stroke-width="2.4" stroke-linecap="round" opacity=".55" data-page-node-id="QKAqmLV8qlqt8FqSZWVo78">
+      <path d="M28 42 H70" data-page-node-id="iXtiQryFWtU13YzSrJOwEK"/><path d="M28 54 H62" data-page-node-id="AYxjbANUMOqjW2Kq8wzRUn"/><path d="M28 66 H70" data-page-node-id="3aYA6wEfZoEqpaxE784fRH"/>
+    </g>
+    <path d="M28 76 H52" stroke="var(--sticker-accent, #E9A23B)" stroke-width="3.4" stroke-linecap="round" data-page-node-id="2gOmsbePcugTjgQ2oikOEH"/>
+  </symbol>
+  <symbol id="st-bubble" viewBox="0 0 100 100" data-page-node-id="P0lAPDKPzL3IeGsEAjm6Mf">
+    <path d="M12 22 C12 14 18 10 26 10 H76 C84 10 90 14 90 22 V58 C90 66 84 70 76 70 H44 L28 88 L30 70 H26 C18 70 12 66 12 58 Z" fill="var(--sticker-paper, #FFFFFF)" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="3.4" stroke-linejoin="round" data-page-node-id="80QzKXPj8Sdlmkz8oK7Via"/>
+    <text x="51" y="45" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="var(--sticker-ink, #7A3E5C)" data-page-node-id="osIYwPgTeng4zlPayPkUn5">跑到多大</text>
+    <path d="M36 55 H66" stroke="var(--sticker-accent, #E9A23B)" stroke-width="3" stroke-linecap="round" data-page-node-id="Agl1nk6pHOhnRV8VqNhel4"/>
+  </symbol>
+  <symbol id="st-heart" viewBox="0 0 100 100" data-page-node-id="42NKfXxUDttmUZ53b0gR2X">
+    <g fill="none" stroke="var(--sticker-ink, #7A3E5C)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="WywvZkHmcOZBJ8HTkqNKLr">
+      <path d="M40 20 C32 20 32 30 32 36 C32 43 26 46 22 50 C26 54 32 57 32 64 C32 70 32 80 40 80" data-page-node-id="yE6GKujPoTfchq4o65jdAC"/>
+      <path d="M60 20 C68 20 68 30 68 36 C68 43 74 46 78 50 C74 54 68 57 68 64 C68 70 68 80 60 80" data-page-node-id="ScQtbNFr3vFovV9JFNXnPI"/>
+    </g>
+    <circle cx="50" cy="50" r="5" fill="var(--sticker-accent, #E9A23B)" data-page-node-id="sVPuqVLWY1YwOYMO8fGs1X"/>
+  </symbol>
+</svg>
+
+<header class="header" data-page-node-id="q0tfPHzFJG203qc9dktIjZ">
+  <div class="container header-inner" data-page-node-id="EXXR4tXyTV3XbsCJSmD8V8">
+    <a href="#about" class="logo" data-page-node-id="p18aeIfGbqfDIsminJ0n5O">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" data-page-node-id="Dd2PKKLhPQABJjJM7faHLD">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="var(--text-faint)" stroke-width="1.8" stroke-dasharray="3 4" opacity=".8" data-page-node-id="uJzBsL4wTiX34URLQWfHH6"/>
+        <circle cx="20" cy="20" r="11" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" data-page-node-id="NzlmObOacayddIDfYCc6wo"/>
+        <path d="M14 24 L20 16 L26 24" fill="none" stroke="var(--accent)" stroke-width="1.6" data-page-node-id="M4nmAqTgvaTbBsIbdQybDX"/>
+        <g fill="var(--accent)" data-page-node-id="UaTlHAx9mB6wEfadYn5kg4"><circle cx="20" cy="16" r="2.4" data-page-node-id="NBev2HG7HFf4vbsycNewMv"/><circle cx="14" cy="25" r="2.4" data-page-node-id="SrrUHL5w4JBJgDRSSCWxOG"/><circle cx="26" cy="25" r="2.4" data-page-node-id="wDvojccrjA8kWdsfLYnSrt"/></g>
+      </svg>
+      Tessa
+    </a>
+    <nav class="nav" id="nav" data-page-node-id="eisZAwrtdn2KbeNKsQHuAa">
+      <a href="#about" class="nav-link active" data-page-node-id="tIWMJcCWjibaiYbtAPXzOZ">关于我</a>
+      <a href="#focus" class="nav-link" data-page-node-id="1SPfIm2rafsUlNnbr3XR6h">关注方向</a>
+      <a href="#intro" class="nav-link" data-page-node-id="uNjmhQCIWH9LdoIDFHmO5H">自我介绍</a>
+      <a href="#who" class="nav-link" data-page-node-id="sQ6jdPC168ktsgZQTsG0C3">和谁聊</a>
+      <a href="#teams" class="nav-link" data-page-node-id="u3dcPmQ5gHDnIN7cXR9mDA">团队地图</a>
+      <a href="#why" class="nav-link" data-page-node-id="r5XzWMX4DfhHseRZEy2iLx">怎么聊</a>
+      <a href="#connect" class="nav-link" data-page-node-id="SCUb8NZvLirPMq6yfgSgZH">联系</a>
+      <button type="button" class="header-cta" data-open-phone data-page-node-id="Gq9r9esUL3KxRdU3z48SXZ">加我微信聊聊</button>
+    </nav>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="展开导航" aria-expanded="false" data-page-node-id="fOHRbL7CF2rh6qiGBRxWPb"><span data-page-node-id="9CHXWd8yOeQlfhYNN5pmE0"></span><span data-page-node-id="mjdZh02k649iPiXFlXRVtV"></span><span data-page-node-id="eEsmFPlEiCjFF8NfpUQ0oV"></span></button>
+  </div>
+</header>
+
+<section class="hero" id="about" data-page-node-id="0yHl9InaEwpnlK6Z2oZK1o">
+  <div class="hero-grid" data-page-node-id="G3V8QoFSor6zzUsUiyYQbd"></div>
+  <svg class="hero-deco right" viewBox="0 0 360 300" aria-hidden="true" data-page-node-id="NTnDD02C0jodlYBqinq3Vc">
+    <g stroke="var(--text-faint)" stroke-width="1.3" fill="none" opacity=".7" data-page-node-id="9Fq0YEvhNZarXO43zdZkKx">
+      <path d="M40 70 C120 70 140 130 210 130 S300 60 340 50" data-page-node-id="3LajBX8Ipo51gBcE3PMKVx"/>
+      <path d="M40 150 C120 150 140 130 210 130 S300 200 340 210" data-page-node-id="uxRmSpZrBGQW5eMEE6cCEg"/>
+      <path d="M40 230 C120 230 140 160 210 130" data-page-node-id="RHY08x3TUC1bzqqqKp5wgv"/>
+      <ellipse cx="210" cy="130" rx="70" ry="70" stroke-dasharray="3 7" data-page-node-id="ncVTlQrX4gm18RSoaEToLF"/>
+    </g>
+    <g fill="var(--accent)" data-page-node-id="sh2iqiZT7uQNeBrObi6BhY">
+      <circle cx="210" cy="130" r="5" data-page-node-id="qS4RdM67HFm8NgD6Qg13qG"/><circle cx="340" cy="50" r="4" data-page-node-id="811ACv0sCaOPFPeJBI6cX2"/><circle cx="340" cy="210" r="4" data-page-node-id="S3rekEBXa6wyanV6EnstDD"/>
+    </g>
+    <g fill="var(--text-faint)" opacity=".8" data-page-node-id="HsFTFsXQVWC179lTNC85Yf">
+      <circle cx="40" cy="70" r="3.5" data-page-node-id="kdUW6EEMAG4DNEUld3iy6w"/><circle cx="40" cy="150" r="3.5" data-page-node-id="h1d9ByDUb7wUqcLNPH22oW"/><circle cx="40" cy="230" r="3.5" data-page-node-id="ZEUiwwvtyWFByA5xWTBCG8"/>
+    </g>
+  </svg>
+  <svg class="hero-deco left" viewBox="0 0 260 200" aria-hidden="true" data-page-node-id="PKVbmLdMa95Ip8T0CTwj9y">
+    <g stroke="var(--text-faint)" stroke-width="1.2" fill="none" opacity=".7" data-page-node-id="uMQHwdeWAY9iJLrC9LtUHy">
+      <path d="M0 160 C70 120 120 180 190 90 S240 40 260 30" data-page-node-id="8OoQWTttwzhotMjg0CuRVW"/>
+      <path d="M0 185 C75 145 125 205 195 115 S240 65 260 55" data-page-node-id="Af8pH5t0oefvToLhvcNqW5"/>
+    </g>
+    <g fill="var(--text-faint)" opacity=".7" data-page-node-id="lYuZk0jiX2qxH3jNI2Wcwp">
+      <circle cx="30" cy="40" r="2.2" data-page-node-id="uJxDOcrJHFc0MKh5EjDsX5"/><circle cx="50" cy="40" r="2.2" data-page-node-id="80wfg1wqus3kE1FvBMnILX"/><circle cx="70" cy="40" r="2.2" data-page-node-id="rICuURYQm5FX1RVpHkdwED"/>
+      <circle cx="30" cy="60" r="2.2" data-page-node-id="2MHU2ZSqzZNFl5CpZWBHcB"/><circle cx="70" cy="60" r="2.2" data-page-node-id="kUKZjEegp3G1Orw37AjQn7"/>
+      <circle cx="30" cy="80" r="2.2" data-page-node-id="WKSHbSdvuk1dJU7fuS3jJW"/><circle cx="50" cy="80" r="2.2" data-page-node-id="CxbbETAMB3CC7LMToWJ4GS"/><circle cx="70" cy="80" r="2.2" data-page-node-id="cxvKPNSQHuU15aRHzibgyE"/>
+    </g>
+    <g fill="var(--accent)" data-page-node-id="TXVqPraB1jWqNUbeA5FGUN"><circle cx="50" cy="60" r="2.8" data-page-node-id="MqxzKZicEE4YCZzshKr0Io"/><circle cx="70" cy="100" r="2.8" data-page-node-id="e0lThUWjuic7ta6xVp9S1j"/></g>
+  </svg>
+  <svg class="sticker sticker--sun sticker--float" data-easter viewBox="0 0 100 100" role="button" tabindex="0" aria-label="点一下有句话" data-page-node-id="IrRprDZ2Usd3tQSLu9tDOk"><use href="#st-sun" data-page-node-id="cK8ncluGDkYG0y5I4fVMFC"/></svg>
+  <svg class="sticker sticker--cloud sticker--float" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="IoAwupacxViFwZYsW3WnAF"><use href="#st-cloud" data-page-node-id="IhEA9GZxZ6nBgglhZZv0hr"/></svg>
+  <svg class="sticker sticker--star" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="Q0zdOLCocVlc2H8rMuSIDH"><use href="#st-star" data-page-node-id="HAXdi0mZXGjoDHEF4CKgBp"/></svg>
+  <svg class="sticker sticker--dino" data-easter viewBox="0 0 100 100" role="button" tabindex="0" aria-label="点一下有句话" data-page-node-id="gEd2TH2qfMzsV5nOAK2rMI"><use href="#st-dino" data-page-node-id="KWKPsEcFgjBKVEi1pzHPMW"/></svg>
+
+  <div class="container hero-content" data-page-node-id="F7HOPUVfA5Gvl1Mk9D5ziZ">
+    <div class="hero-badge" data-page-node-id="RSMkfg4jtNMty5r3pY6lmc"><span class="hero-badge-dot" data-page-node-id="G0fFgNsXIvFbQzh4DrWbbq"></span>聊工程 · 聊团队 · 聊下一步</div>
+    <h1 class="hero-title" data-page-node-id="VrtLqNdfRZPN2m1RfC4v37">你好，我是 <span class="accent" data-page-node-id="1Bg8CDqWqCWOTYwhIT8ay1">Tessa</span></h1>
+    <p class="hero-subtitle" data-page-node-id="rdEJyzsAbsl31WxolXo0zN">做大模型工程方向的猎头，主要看 Agent 工程、AI Infra、训练推理和数据评测<br data-page-node-id="svjHFdCfzY5HaGAdtagtCd">先聊你负责哪一段、卡在哪，再聊机会</p>
+    <div class="hero-cta-row" data-page-node-id="KCwO67t8yQUj6WrGqWUAxj">
+      <button type="button" class="btn btn-primary" data-open-phone data-page-node-id="77MWY5K6BMHgrXJJl3dvGE">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-page-node-id="8fgurSVkMpzvWmDERgHzx9"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.8-.8L3 21l1.9-4.6A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z" data-page-node-id="JjJuZBzhCzbZHO7RDLcEst"/></svg>
+        加微信聊聊
+      </button>
+      <a href="#focus" class="btn btn-secondary" data-page-node-id="jwN8RnRvxD8HNZjU21u9c5">
+        看看我关注的方向
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="JPkzryxoS6eah5dld7XowH"><line x1="12" y1="4" x2="12" y2="20" data-page-node-id="n4ItTB9EUv9y05MG2AyuSt"/><polyline points="18 14 12 20 6 14" data-page-node-id="5Q51kR0omN00EZrvKK69mJ"/></svg>
+      </a>
+    </div>
+    <p class="hero-wechat" data-page-node-id="MMJFrnmPGOTXH56EEDQFFY">也可以加微信 <code data-page-node-id="JwQgVcoWtKIblW4g9d5vQu">tessa159</code>　·　不方便说姓名和单位也没关系</p>
+    <div class="hero-quote" data-page-node-id="dnBpikyQBddMBJJUFIUdN9">
+      <span class="mark" data-page-node-id="RXnikLl8kzCxAmMXCGAzL0">&ldquo;</span>
+      <span data-page-node-id="hkC5BvokSyafvpXv4hQ8QD">比起「用过什么框架」，我更关心这套东西跑到多大、稳不稳、线上谁在扛。</span>
+    </div>
+    <div class="note-latest" data-page-node-id="LwM5yqEaRdPFmenSTxohx8">
+      <span class="note-latest-k" data-page-node-id="dXqWnRoCCiWUT9x3lqCo31">最近一条笔记</span>
+      <span data-page-node-id="zKDSIqobhlNbiZzc4zvd4H">Agent 项目最容易低估的，不是模型能力，是状态管理和评测闭环。</span>
+    </div>
+    <span class="crayon-note" data-page-node-id="G5WmkmOJLtN1VHWbhDz9sG">不用准备简历，先聊聊就好 :)</span>
+    <div class="quick-asks" data-page-node-id="LDxqrv4JHlOxTLwQQjxLGV">
+      <a href="#focus" data-page-node-id="vIEmIHijOOjBZ7HZXAqtNm">Agent 怎么落地 →</a>
+      <a href="#focus" data-page-node-id="mgV79wtSDxwdJw4qwDAc4y">训练怎么扩 →</a>
+      <a href="#focus" data-page-node-id="feadaIDtzY8408jZ7Lusr8">推理怎么降本 →</a>
+      <a href="#focus" data-page-node-id="9CoNHHZGSclOG2uQj6MlEX">集群怎么管 →</a>
+    </div>
+  </div>
+
+  <div class="container" data-page-node-id="04f6RuVzuWD4k2H2T83eEZ">
+    <div class="snapshot" id="snapshot" data-page-node-id="o2hzNLXaXDX1FxClyVGMe7">
+      <div class="snapshot-label" data-page-node-id="1VDXAYqK666UlfZI4aQXal">30 秒认识我 <span data-page-node-id="PJuHJQZOAHnejwX0kIBQu6">· 一页速览</span></div>
+      <div class="snapshot-grid" data-page-node-id="QWH8vvXx2L4J5hrnmun5aD">
+        <div class="snapshot-item" data-page-node-id="d9gaB9mXdEKXVrQ4ScgvDQ">
+          <span class="snapshot-k" data-page-node-id="cqZRjo8mVEFwgkO7M1divY">我在做</span>
+          <strong data-page-node-id="TVGrcgumAGGRgWG6Co5GMl">大模型工程方向的猎头</strong>
+          <em data-page-node-id="neC7S0ccLyUjUqieGV5Y4b">看 Agent 工程、训练推理和平台 Infra，长期跟一线工程团队</em>
+        </div>
+        <div class="snapshot-item" data-page-node-id="GCi7tu2Fvqr7gF7v3GILCu">
+          <span class="snapshot-k" data-page-node-id="ZOKiLJ5NFUAtGIF5BOGbDY">主要看</span>
+          <strong data-page-node-id="8uJiZuef9kXqJKt4pXNGr1">训练工程 · 推理 Serving · 数据与评测 · 平台 Infra</strong>
+          <em data-page-node-id="ARqgbRKt4a8CQ4u6OvCIr9">也聊 Agent 应用落地、算力和成本</em>
+        </div>
+        <div class="snapshot-item" data-page-node-id="VMGqFwnk1Mw6BwpmQKQ4jp">
+          <span class="snapshot-k" data-page-node-id="Un4P71jbIk2PqWSmZeRpnf">常聊的城市</span>
+          <strong data-page-node-id="qdSoBfkbay1tEbUC3H7UH6">北京 · 上海 · 杭州 · 深圳</strong>
+          <em data-page-node-id="1Kbb0LfmTYXXTUUELNDvAC">偶尔也看广州、成都和远程，按城市可以看下面的团队地图</em>
+        </div>
+        <div class="snapshot-item" data-page-node-id="6EL9VdVxaycYoeQj5ytMAO">
+          <span class="snapshot-k" data-page-node-id="jaCBUWdScB8hm130aBTuv5">怎么找到我</span>
+          <strong data-page-node-id="HWjGF71FfBRIhrDB1HGnKv">加个微信，先聊起来</strong>
+          <em data-page-node-id="zA690m3USPvBcbXWUjljba">tessa159 · 备注一句想聊什么就行</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="focus" data-page-node-id="Zb2YUuTYl56Z4IY9Vv03A7">
+  <div class="container" data-page-node-id="jqxt1CWCySE7lO1XmnijUj">
+    <svg class="sticker sticker--corner sticker--float" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="ZFGZX3SKo4Yd5yAd93NeQt"><use href="#st-star" data-page-node-id="bpkrEJW4N5BEJjfjLunb8a"/></svg>
+    <svg class="sticker sticker--edge" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="LgnWXAzIr2os82apARO4eO"><use href="#st-sprout" data-page-node-id="ptRKc2s7aEBwLaCpVSIFeB"/></svg>
+    <div class="section-head" data-page-node-id="opjixAeFpbsxV9H70zsChx">
+      <span class="eyebrow" data-page-node-id="cK1EA2a97N6Ht8LMMqXjZd">Directions</span>
+      <h2 class="section-title" data-page-node-id="9kmtXf9EG2hdl9WTkq9vmy">我关注的方向</h2>
+      <p class="section-lead" data-page-node-id="z30G1hTWI028hKqdnGKTi9">把模型怎么训起来、怎么跑便宜、怎么管住集群、怎么把 Agent 落下去分开看。每个方向都说说平时在看什么、聊的时候会问什么。</p>
+    </div>
+    <div class="grid grid-4" data-page-node-id="ErhJogNlvWbsBgRvcgyPN9">
+      <div class="card card-featured" data-page-node-id="yuGBYrgdVO2w2IocKhS1Wn">
+        <div class="card-top" data-page-node-id="eZlxKHpSpCqpn9i5QAjcEG"><div class="card-icon" data-page-node-id="C3mmwzB3T1XnkOV3cUPLio">01</div><span class="card-label" data-page-node-id="LwPiFgxNzmBdmwywiOEEAi">Training Infra</span></div>
+        <h3 data-page-node-id="2cWSF4LiVJvujIZ6ILGHRt">训练工程：并行、框架与稳定性</h3>
+        <ul class="sub-list" data-page-node-id="lcWStGhnmXcPI0SYMyXrPn">
+          <li data-page-node-id="yRnlVwtOeXZ4lptISoKtH0"><strong data-page-node-id="mPUsk1r7lPIbBXkgmnumnG">并行怎么切</strong>：数据并行、张量并行、流水并行怎么配，通信开销压在哪，扩到更大集群还成不成立</li>
+          <li data-page-node-id="UF8W0J72yvWHUPBcLipqrT"><strong data-page-node-id="WAy1lKY36DgpH6Wk185plj">跑得稳不稳</strong>：loss 突刺、OOM、断点续训、节点故障恢复，谁在扛半夜的告警</li>
+          <li data-page-node-id="XuReFALwPQBS8ZJ7YF4Em7"><strong data-page-node-id="UibcVGJwY80BX752dJbMir">框架与算子</strong>：PyTorch、自研训练框架、混合精度、算子融合，哪一段是你们自己写的</li>
+          <li data-page-node-id="nIHd2X3U3OC853M89ITKBt"><strong data-page-node-id="LBqyGkw6ZpnH4cRFOBLOel">容易忽略的</strong>：算力利用率多少、卡有没有闲着、补料之后效果是不是真的涨了</li>
+        </ul>
+        <span class="open" data-page-node-id="G8RvOLCvrE6AqHv9wTnhKp">我常问的：训练任务跑到多少卡、MFU 多少、挂了之后多久能续上</span>
+      </div>
+      <div class="card" data-page-node-id="bELYTcTHx2fVSO0r8yLKU2">
+        <div class="card-top" data-page-node-id="9624N7ohCfHeOBfaOQExb4"><div class="card-icon" data-page-node-id="2UmBPNlUvUq9rH4jWoN9uS">02</div><span class="card-label" data-page-node-id="RATTB4Xa6SbzbRF5smOYL3">Serving &amp; Inference</span></div>
+        <h3 data-page-node-id="ttkp4ZrTBkiVVLPFQqK720">推理与 Serving：延迟、吞吐和成本</h3>
+        <ul class="sub-list" data-page-node-id="8QcDwjBPWddaXnkQEAURy5">
+          <li data-page-node-id="OYf3V81SXpjSi4Wce7Cq6z"><strong data-page-node-id="RxxYpr5dVkCzyuLSAza4hh">两段分开算</strong>：prefill 和 decode 分别怎么优化，首字延迟和逐字速度怎么取舍</li>
+          <li data-page-node-id="sx0mcySOSuwyCfKdywyReJ"><strong data-page-node-id="ZYDHvHYQKTIBpsGuTdRJw0">省着算</strong>：KV Cache 复用、PagedAttention、量化、投机解码，效果和显存各让了多少</li>
+          <li data-page-node-id="AtpyUpWmzXiiCcFs0pEG2P"><strong data-page-node-id="XN8Tyw8RIq5dFmtonhAcM2">算成本</strong>：生成一千 token 花多少钱，并发上来之后延迟怎么变，谁在做容量规划</li>
+          <li data-page-node-id="ut1Rf1AkESRXGsygxFVzjB"><strong data-page-node-id="IjukkD8qoDFpkHybzCCJb8">容易忽略的</strong>：压小之后准确率掉多少、长上下文的显存是怎么涨上去的</li>
+        </ul>
+        <span class="open" data-page-node-id="suD8zUhCPXOyZrOBCv3YyF">我常问的：服务什么模型、峰值 QPS 多少、改之前是什么水平</span>
+      </div>
+      <div class="card" data-page-node-id="DiN3hHEMFGdD9zCIGDIUQj">
+        <div class="card-top" data-page-node-id="Bwe7iyObqxJnp1AQ9ntqCI"><div class="card-icon" data-page-node-id="8AAlGd1AX1Ku4R7KOhusFd">03</div><span class="card-label" data-page-node-id="8G6jbb6wgsP8kNLcbPzaV1">Data &amp; Eval</span></div>
+        <h3 data-page-node-id="Ng43Z4ZkNIoezLmLHhKpwD">数据与评测工程</h3>
+        <ul class="sub-list" data-page-node-id="Ryoj3InJIhDTbGAa2AB1zy">
+          <li data-page-node-id="h2klLwKFHEoR9vz7XaEiUD"><strong data-page-node-id="ls2we45mAAtrEVEQgwKn9B">数据链路</strong>：采集、清洗、去重、配比、质量分，哪一段是你亲手搭的</li>
+          <li data-page-node-id="yeu1IIkL9KqcsmoshuusnC"><strong data-page-node-id="bVPIZHEJyytoTN0kxrXQT9">Agent 数据</strong>：轨迹怎么采、怎么打分、怎么防止评测题混进训练</li>
+          <li data-page-node-id="8IC1jOXfDu26uTOwLtJfcZ"><strong data-page-node-id="N5nHPV7IwWCCPBYKeJWXoy">评测基建</strong>：离线榜单、人工标注、线上灰度，三套口径怎么对齐</li>
+          <li data-page-node-id="Lb02cj75uLGxhLZzxcgPxT"><strong data-page-node-id="56crHKSBKcYX3aSkvsQvdZ">容易失真的地方</strong>：让模型当裁判，它偏爱自己那类答案；榜单涨了线上没变化</li>
+        </ul>
+        <span class="open" data-page-node-id="5CM7dmhVhGrn2QS7THaFl8">我常问的：这个分数涨了，最后对业务到底有没有用</span>
+      </div>
+      <div class="card card-cross" data-page-node-id="0qqPTYQCpr8DoHzvghssGF">
+        <div class="card-top" data-page-node-id="gqKOEh8k4D8y8QYEFuWZ3H"><div class="card-icon" data-page-node-id="JiLxhiQldva0A9hrOhbFGx">04</div><span class="card-label" data-page-node-id="S19yc3b3J01DwNXHFMthNy">Platform &amp; Agent</span></div>
+        <h3 data-page-node-id="JlHJipFoGLzBGIpxUQBHmS">平台 Infra 与 Agent 工程</h3>
+        <ul class="sub-list" data-page-node-id="YwnmdGRLzpofgLlXqvfEND">
+          <li data-page-node-id="Tga8hGlgMqcvJ43JrYo2xB"><strong data-page-node-id="F4GQqEkk1ibAnqNmPFidF4">集群与调度</strong>：GPU 怎么分、任务怎么排队、抢占和配额怎么设计</li>
+          <li data-page-node-id="4e3x7mSOhklGwgCccuHZfk"><strong data-page-node-id="5OWjISnrG2GZjhChMPmrJP">网络与存储</strong>：RDMA、高速互联、checkpoint 落盘、对象存储，瓶颈在哪一层</li>
+          <li data-page-node-id="3FSu1ExZrblqnEEjs0ww1X"><strong data-page-node-id="m1AT8wTgDd73PDFDNuogX1">可观测</strong>：指标、日志、链路追踪、故障定位，谁在值班、多久能定位</li>
+          <li data-page-node-id="CDGP00DXczf6GVvhazZdsF"><strong data-page-node-id="KO2i09ABSCT6ZreAxHNe0E">Agent 工程</strong>：工具调用、工作流编排、状态管理和长任务收口，怎么判断「做完了」</li>
+        </ul>
+        <span class="open" data-page-node-id="uo4jsHVq0vXA8RLITwV7PP">我常问的：集群规模多大、谁在扛 oncall、长任务最后靠什么判断做完</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="intro" data-page-node-id="B2A1qbFO3sRz9DdhT6WoXt">
+  <div class="container" data-page-node-id="kdZdE91sEeL9dcRmy1RhP9">
+    <svg class="sticker sticker--corner" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="KRykyZTMNFaNqyb2EDmExg"><use href="#st-sun" data-page-node-id="s7UEhIfNMsVEpvWmNPVFM4"/></svg>
+    <svg class="sticker sticker--edge" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="2KuyDQDVFoicT2yK3liCsq"><use href="#st-heart" data-page-node-id="bnDwvdHbEv525urHtxqnuT"/></svg>
+    <div class="section-head" data-page-node-id="wnqssNOsxuzD1vV74HMhq0">
+      <span class="eyebrow" data-page-node-id="8sixb944QR08jYhAhFiYU3">About Me</span>
+      <h2 class="section-title" data-page-node-id="vXLQIYEv23Q4pTrTyLDomv">自我介绍</h2>
+      <p class="section-lead" data-page-node-id="d2JhmBiLQPsj8HjCPtNjLD">不写履历，说说我平时留意什么、能陪你聊点什么。</p>
+    </div>
+    <div class="intro-card" data-page-node-id="wDsa1QfqZ4tkwFMg9cZcO6">
+      <svg class="sticker sticker--crayon" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="GdEfwBqXPFJYANAivobvaC"><use href="#st-crayon" data-page-node-id="dlIS3T8KHjuIJ1qiyw2fP6"/></svg>
+      <span class="intro-mark" aria-hidden="true" data-page-node-id="SKFeWkxPCNL9uPkhfgsty0">&ldquo;</span>
+      <p class="intro-text" data-page-node-id="RzMxbrbHOA5v89RWbZQMGN">我是Tessa，长期盯大模型工程这一层——把模型训起来、跑起来、便宜地跑起来这件事。平时会持续跟一线团队的技术进展和组织变化，也帮工程师朋友梳理岗位选择、面试和谈薪。对我来说，猎头不只是推机会，更是一个工程侧的行业信息窗口。哪怕你现在不看机会，也欢迎加微信聊聊技术、聊聊圈子里真实发生的事。</p>
+      <div class="intro-foot" data-page-node-id="pd9bIvDXd1ihP5c32qkkYk">
+        <span class="intro-sign" data-page-node-id="MUNFmEjFxYPTh4kNT5pJiL">Tessa · 大模型工程方向</span>
+        <a class="intro-link" href="#connect" data-page-node-id="kHWQqHI56ndrGWGUqjgQp0">不看机会，也可以先加个微信 →</a>
+      </div>
+    </div>
+
+    <div class="code-card" data-page-node-id="dN2nnvXC54RoYVYU0lMTku">
+      <div class="code-head" data-page-node-id="rAklkF05xc50p70AHOMQut"><span class="code-dots" data-page-node-id="RxdMJDAu5LSBOS0DCv6YrD"><i data-page-node-id="oevlwdoMtaA1MYvA4T1Oc7"></i><i data-page-node-id="aEW91eCSDf7NuhPyusX9pE"></i><i data-page-node-id="k6XH6OkOzwaOa0sGZbR43z"></i></span><span class="code-name" data-page-node-id="SxG2LNt5F75kup7Kv30iXd">about-engineer.js</span><span class="code-tag" data-page-node-id="Re9d3pvKdLrFGql1Msb0cF">一段不正经的自我介绍</span></div>
+      <pre class="code-body" data-page-node-id="s67dRwynVzpseH3CtUswgN"><code data-page-node-id="xEoGjGCp2GAheJRhzDxtKv"><span class="c-key" data-page-node-id="EqGJSIxswqzmaQpD0BOsfV">const</span> <span class="c-var" data-page-node-id="eUU2kDAt3HCGDFQ7HXRE3G">me</span> = {
+  role: <span class="c-str" data-page-node-id="XIJHViQZgi6rhw1BHTUkcf">"大模型工程方向猎头"</span>,
+  focus: [<span class="c-str" data-page-node-id="N803PQgNyF3KfYZ7axi7WZ">"训练工程"</span>, <span class="c-str" data-page-node-id="hV3BEX3AGAWiT4Lc1j0ECD">"推理 Serving"</span>, <span class="c-str" data-page-node-id="GqVI53jiCSOz0LpVxL6iY5">"数据与评测"</span>, <span class="c-str" data-page-node-id="zYAoECxMJEQECkifNpjoOe">"平台 Infra"</span>],
+  read: <span class="c-str" data-page-node-id="7Z3UCKl4Ax5fBsEo0UHUyj">"公开技术报告、岗位表和团队分工"</span>,
+  chat: <span class="c-str" data-page-node-id="ZnBOdtT63epmPSzXZVIJXI">"从你负责的那一段聊起"</span>,
+  promises: [<span class="c-str" data-page-node-id="Ym8VHzh3FVc4orn92CdjXV">"照实说"</span>, <span class="c-str" data-page-node-id="WrPIcOP1qsDUlKTCWmCInk">"不硬推"</span>, <span class="c-str" data-page-node-id="F7jgoQHETzGKoR6WXRsWet">"不外传"</span>],
+  <span class="c-key" data-page-node-id="JnPDzMj768cRa4Cc6QBlQB">if</span> (you.asking === <span class="c-str" data-page-node-id="RrToTsxq8pSso65L63EklT">"值不值得聊"</span>) <span class="c-key" data-page-node-id="Bta4M1mhChcYHkj5pYtajd">return</span> <span class="c-str" data-page-node-id="oMIHiiju171SfVzQDLNm1F">"加个微信，说句你在做什么就行 :)"</span>
+};
+<span class="c-com" data-page-node-id="ELbgFXcFpiykAlOFl7Cc5m">// 不是一段真代码，就是想让你 10 秒内知道我大概是谁、怎么聊</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="who" data-page-node-id="LiwuUshuwhoJPPQD3FU5Bq">
+  <div class="container" data-page-node-id="ZzBzVEDqvDtfBd6DjZ2Qdm">
+    <svg class="sticker sticker--corner" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="3Q3AoLEaxZ3bbw8dWUlC8S"><use href="#st-cloud" data-page-node-id="HGZzeKwdUBcWDnkTrgLbmH"/></svg>
+    <svg class="sticker sticker--edge" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="HCxFlC2OOlYhZhYdxoae2k"><use href="#st-star" data-page-node-id="qqZwgiOsTR6EZpQmxbjvE6"/></svg>
+    <div class="section-head" data-page-node-id="ZnEZL1lJxsFzr1fAVzwyFJ">
+      <span class="eyebrow" data-page-node-id="lAoErqarSO4LFthwBUDP07">Who To Talk To</span>
+      <h2 class="section-title" data-page-node-id="XKFbTWBNWBXlvgBtn02RPB">可以和谁聊</h2>
+      <p class="section-lead" data-page-node-id="xwKacXW0MOQazlxDmSABKG">不管你在哪一层，都从你在做的事聊起。</p>
+    </div>
+    <div class="grid grid-4" data-page-node-id="DMwGhASWNH9PiE2YKHDZSt">
+      <div class="card who-card" data-page-node-id="E3EzEUMKdjHbBI4dyL57V4">
+        <span class="tag" data-page-node-id="bLJnmxDsrDcusXRsYOJ92H">训练与推理</span>
+        <h3 data-page-node-id="ebbxAaNIg7pAHLjTKWDHGk">想看看别人的集群怎么搭</h3>
+        <p data-page-node-id="D3OyDJADSgpjSMZt5lxQYw">我会问得具体些：多少卡、什么并行、MFU 多少、峰值 QPS 多少、改之前是什么水平、卡在哪。</p>
+      </div>
+      <div class="card who-card" data-page-node-id="POFnJbyWmAVjQT3MTGNWQX">
+        <span class="tag" data-page-node-id="nqjnZT21zLsS3rM2V7IBr9">平台与 Infra</span>
+        <h3 data-page-node-id="IfXEdyFuk76RMVzeqcNb3p">做集群、网络、调度和可观测</h3>
+        <p data-page-node-id="sVysimEgEznpRd2axuHp10">从资源配额、故障恢复到 oncall 压力，这些比岗位清单上的关键词更能说明一个团队的状态。</p>
+      </div>
+      <div class="card who-card" data-page-node-id="1XkRawus7jcYU84Aza1931">
+        <span class="tag" data-page-node-id="iUVnIJPXXzZ6GIAYZ30V43">数据与评测</span>
+        <h3 data-page-node-id="hAmI1yGO7WLOmebZyqD4IO">做数据链路或评测基建</h3>
+        <p data-page-node-id="dKSDaNBmIdCzk3DeEfA86h">数据怎么洗、轨迹怎么采、分数怎么设计，我会先问你负责的是哪一段，再聊哪个团队真的在用。</p>
+      </div>
+      <div class="card who-card" data-page-node-id="HdwDElEBZeO0jG8bsHDDvG">
+        <span class="tag" data-page-node-id="HRrR5ra7O2npIFFJXhaeyx">暂时不想动的人</span>
+        <h3 data-page-node-id="7Bn4XEI9wc69JFpmwdt7uO">只想先了解行业在发生什么</h3>
+        <p data-page-node-id="2AG3wKMHEnQmZBjZfEEwlT">不做任何决定也没关系。先匿名聊点近况，或者单纯交换点工程侧的见闻，也行。</p>
+      </div>
+    </div>
+    <p class="who-note" data-page-node-id="w8bwHQ4lsJ264QxNZN8zYR">也有不用聊的时候：如果你正把一版模型稳稳跑完、暂时不想看外面，等你想看的时候再来就好。</p>
+  </div>
+</section>
+
+<section class="section teams" id="teams" data-page-node-id="fuWKpNKeWhwbUMSLxf1ydS">
+  <div class="container" data-page-node-id="4AmHpEGsNFgSEfqjqANOox">
+    <svg class="sticker sticker--corner" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="A0JwocjmqDBEANBFqSaTZS"><use href="#st-crayon" data-page-node-id="EWbH3yvae09Ly0lkFW2Dan"/></svg>
+    <svg class="sticker sticker--edge" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="69ykwHqyOnkfUjqAbUH39k"><use href="#st-sprout" data-page-node-id="qfhOuP5Vd3L3A7Law98Pyp"/></svg>
+    <div class="section-head" data-page-node-id="mPIo8pgNZoeCSuxDzn6Myw">
+      <span class="eyebrow" data-page-node-id="TvloYYRVWdECqmzb1jKP8f">Teams &amp; Cities</span>
+      <h2 class="section-title" data-page-node-id="6bcbPLmhNlDhgzWQdmAcn6">常聊的一些团队</h2>
+      <p class="section-lead" data-page-node-id="RE1GHUFcUF6EymXmSZ9k5n">按公司归类，写到在招方向、地点和常见画像，目前整理到 30 家。点一下公司卡片，就能看到这家现在挂着的工程岗位；想细聊哪条线，直接说就行。</p>
+    </div>
+
+    <button type="button" class="scribble-bar" id="scribbleBar" aria-label="换一句随手记" data-page-node-id="OsLjvGBdrLg4GP2yQw4t3n">
+      <svg class="scribble-quill" viewBox="0 0 40 40" aria-hidden="true" data-page-node-id="MH2758hkpZVd9GbxdxpCPm"><use href="#st-sprout" data-page-node-id="3WTIRYVErjzFV8WM73F4GS"/></svg>
+      <span class="scribble-label" data-page-node-id="03TRUNudc15oZnWnSQ32H8">随手记</span>
+      <span class="scribble-text" id="scribbleText" data-page-node-id="ocvFwEqx3bCs7kn561ZYkQ">今天适合把方向再核一轮～</span>
+      <span class="scribble-hint" aria-hidden="true" data-page-node-id="qXz5KXI8DjcXgnGuYq1B4C">点一下换一句 ↻</span>
+    </button>
+
+    <div class="teams-filters" role="group" aria-label="按城市筛选" data-page-node-id="GkwbLeVYfLgBFXcAfSqS7R">
+      <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true" data-page-node-id="mM24a3GBDgCU7D7iZ5NpWC">全部 <span id="countAll" data-page-node-id="eqnqBLBWLXgziyWPnIr5LM">30</span></button>
+      <button type="button" class="filter-chip" data-filter="beijing" aria-pressed="false" data-page-node-id="PH7HdMUZUEnRfGYcC8q6Z4">北京 <span id="countBeijing" data-page-node-id="0gdAflpMyApBRfc5jkZ9Yk">21</span></button>
+      <button type="button" class="filter-chip" data-filter="shanghai" aria-pressed="false" data-page-node-id="UWJ6ZyNsE1nv5WUdld8LW7">上海 <span id="countShanghai" data-page-node-id="OatssymdrCBSwqF5F3YRKj">25</span></button>
+      <button type="button" class="filter-chip" data-filter="hangzhou" aria-pressed="false" data-page-node-id="APsyfkmXYRmxW7Cu5E8FEy">杭州 <span id="countHangzhou" data-page-node-id="OC0suJUyizc5o6fnTDNtor">10</span></button>
+      <button type="button" class="filter-chip" data-filter="shenzhen" aria-pressed="false" data-page-node-id="xlvyXiRzFk5i8UNfDiDxaH">深圳 <span id="countShenzhen" data-page-node-id="XhlDBwwmluQHkIFjfco0Si">9</span></button>
+    </div>
+
+    <div class="teams-grid" id="teamsGrid" data-page-node-id="BweUABwKVrXqmvCXpHi4oW">
+      <!-- TEAM-CARDS:START -->
+      <article class="team-card" data-city="beijing shanghai shenzhen" data-company-open="c1" tabindex="0" data-page-node-id="VFMh0hg7mzmH1sCjGiOP2G">
+        <div class="team-head" data-page-node-id="1gZBnfSEFpmMenAV7csopF">
+          <span class="team-index" data-page-node-id="KeaXp1jvYhdHGImiS1CuNF">01</span>
+          <div class="team-id" data-page-node-id="4VVYuwYeXLBQA4VWld13hj"><h3 data-page-node-id="QrkgYUBRpzbOSHArMrDkzT">阶跃星辰</h3><span class="team-city" data-page-node-id="feHVRBbgP1TFWcZHRJoGxj">北京 · 上海 · 深圳</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="3nBbduTUbYFPa1RzGWd6eS">
+          <li class="role-item" data-page-node-id="CJFAYFoZtKFUFSgqcy3h0H"><span class="role-name" data-page-node-id="pECKGTfDXFT5QGIJebGW2U">Agent 与应用算法方向</span><p data-page-node-id="hTpRi19tNrN8MLX35PLzCu">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：Agent开发、大模型基建 &amp; Code Agent 工程师 等 8 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="8IQlapToqAyh0DNAu7y6Ht"><span class="role-name" data-page-node-id="NrhwR1Df7uu0nDPpAFMWXd">AI Infra 与集群方向</span><p data-page-node-id="4hdKJFG3SwsXp0ymdsmJ6v">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：AI网络系统平台研发工程师、数据平台研发工程师 等 4 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="Cx4zlFGam5N4GTieaXofxc"><span class="role-name" data-page-node-id="hQnWYvxr50zFWmUo0TZTXw">训练框架与分布式方向</span><p data-page-node-id="nqaGP2smyCSV3XfJh5aeA6">负责大规模分布式训练框架、并行策略与算子优化，关注 MFU、断点续训和扩卡效率，需要有真实多卡集群上的落地经验。 目前在招：大模型训练框架系统工程师、大模型infra-训练框架 等 4 个岗位。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="rVm8DW2XNMqLTXzUUqJX6Q"><span data-page-node-id="JUzgFn3nvVQD906s5TGMZj">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c1" data-page-node-id="FL7wJnjT7Ovf5KQXA6LeVL"></span><span class="team-jobs-arrow" data-page-node-id="IuA5apEmLTMDTEHNz2bMs9">→</span></button>
+      </article>
+      <article class="team-card" data-city="beijing shanghai shenzhen" data-company-open="c2" tabindex="0" data-page-node-id="gVJyGeYlNpbUZTSKr5NUpj">
+        <div class="team-head" data-page-node-id="8WusnGT0DvhYWRQeEdXlyA">
+          <span class="team-index" data-page-node-id="eRgRD9MekJzBVjwzCiBz4B">02</span>
+          <div class="team-id" data-page-node-id="4nQzGLGOUGtNLXhw8k9QPw"><h3 data-page-node-id="5EXh4Em4y2RYuJ7SIEal5Z">九坤量化</h3><span class="team-city" data-page-node-id="M8PIfoRoodYeqLlMXATYYQ">北京 · 上海 · 深圳</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="2IfIvz2CXsLFYp9jKIoxO6">
+          <li class="role-item" data-page-node-id="4bBIxr79kvrykPjkZrwWCV"><span class="role-name" data-page-node-id="WpWzVDSZ5KM2SKPQ3oNfBr">数据与数据工程方向</span><p data-page-node-id="yaTNZTTMjgAB9EFwi2MdVt">负责训练语料和业务数据的采集、清洗、去重与配比，搭建数据质量和追踪链路，有大模型数据全链路建设经验。 目前在招：AI数据专家、信息化应用开发工程师／专家 等 6 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="5KQFvVHJI1qNPXUAeAPnDb"><span class="role-name" data-page-node-id="f5Vajo8jf3M4okeb5gU2x4">训练框架与分布式方向</span><p data-page-node-id="Z0MEtYoaXiXGqvnN8yCB2F">负责大规模分布式训练框架、并行策略与算子优化，关注 MFU、断点续训和扩卡效率，需要有真实多卡集群上的落地经验。 目前在招：大模型算法研究员-至知创新研究院、大模型预训练数据算法专家／工程师-至知... 等 6 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="omJkP1bGZ6BWxMqUH67zpc"><span class="role-name" data-page-node-id="kUInfL4DVJY1Mix9N4X3lN">运维与 SRE 方向</span><p data-page-node-id="wQnJ25L6ijkDQ5TCqczoxs">负责服务稳定性、发布流程和监控告警体系，关注故障定位效率与容量规划，有大规模线上系统运维经验。 目前在招：SRE工程师-系统运维、运维开发工程师（大模型方向）-至知创新研... 等 3 个岗位。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="TybMHitEGxEzIntrpAUCb4"><span data-page-node-id="TDnttoDZGb6LLJKSZaAC9e">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c2" data-page-node-id="1Bok4c5atNcr3LCKYtN8Wy"></span><span class="team-jobs-arrow" data-page-node-id="hJHEgsX9h940nAeQLHKYOm">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai beijing hangzhou shenzhen" data-company-open="c3" tabindex="0" data-page-node-id="ZqJVotXZ6MBOAgtQfTybDI">
+        <div class="team-head" data-page-node-id="FxKsTGGCjVGzlOdRC8Etu2">
+          <span class="team-index" data-page-node-id="nfybOOYDrJ0JIsnH3XSsys">03</span>
+          <div class="team-id" data-page-node-id="UfPsiXdIV0tMHyJVy1e0Gm"><h3 data-page-node-id="HygzmrH5zPwGCPZP18wlkf">小红书</h3><span class="team-city" data-page-node-id="YNXK92WDwBDCGQKCAF66Hm">上海 · 北京 · 杭州 · 深圳</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="jRuadigodMbRaTTa4UV2ND">
+          <li class="role-item" data-page-node-id="duSbGBXhJbyk3uOXHif3jh"><span class="role-name" data-page-node-id="UsgWnnvqjNwhWiIikrkuke">AI Infra 与集群方向</span><p data-page-node-id="Bhs23GdzGxpHl3mF0XLWxZ">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：可观测、可观测L1（AI基建方向） 等 10 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="BiyqJMUjJC1TkxkkIA0oWr"><span class="role-name" data-page-node-id="bqneg6Cgt0gH9w1Bu4AWrH">后端与业务工程方向</span><p data-page-node-id="BIAX0q1nyG8wXpjdnNTaZG">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：基础架构、协同办公- poc 等 3 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="378PJcU5OtvKNk0DRza3PT"><span class="role-name" data-page-node-id="UNbqMiZ7yDsRvctfvJOqve">通用工程方向</span><p data-page-node-id="iHWcVAbQClNPVOvN0rSD1X">负责大模型相关工程系统的设计与落地，关注交付质量与迭代效率，有复杂工程团队协作经验。 目前在招：AI native-AI创新、AI开发生态方向（小游戏方向） 等 3 个岗位。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="AgAQFhAGju3qAxNDDBh4k6"><span data-page-node-id="iH4SrB0mCi4JQUwpQzhCEf">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c3" data-page-node-id="hjn0B3X7PHsolf16ReblG1"></span><span class="team-jobs-arrow" data-page-node-id="xGmfvzAt2a7uxUs93UuSIM">→</span></button>
+      </article>
+      <article class="team-card" data-city="beijing shanghai hangzhou" data-company-open="c4" tabindex="0" data-page-node-id="YOdDEFgcy9VvuON9dtD4yA">
+        <div class="team-head" data-page-node-id="JOVzVqMBAaE1d9VuEgMqm4">
+          <span class="team-index" data-page-node-id="MbnRjrVb3409SGew6lWg3t">04</span>
+          <div class="team-id" data-page-node-id="kWwJbPaZeC8P8kfB2R4AEb"><h3 data-page-node-id="r5l9BMSW0HbaGnOonDCdLZ">阿里巴巴</h3><span class="team-city" data-page-node-id="0Cblh6HaLofqoRK41s607F">北京 · 上海 · 杭州 · 广州</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="So6zNWAvxMXlmt7GlAjHo6">
+          <li class="role-item" data-page-node-id="4y53c1yktLPYnazDBEh1EZ"><span class="role-name" data-page-node-id="9rn5xbM3iV8d5pthWD3Do9">客户端与前端方向</span><p data-page-node-id="OZCnBOgfLpkmNXlOU7HtEC">负责 AI 应用在端侧和 Web 侧的工程落地，关注交互体验、性能与跨端一致性，有复杂客户端架构经验。 目前在招：AIGC智能创作专项--干问-AI前端研发(智能创作)、AIGC智能创作专项-干问-AI客户端研发(智能创作) 等 7 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="1grsBO4xOF3iLEQ2xuGCFP"><span class="role-name" data-page-node-id="JEN975E8l2pLoLdzzDjkIB">Agent 与应用算法方向</span><p data-page-node-id="uuNPZa89Do9xhBHzFs0dMZ">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：夸克&amp;干问-AI自动化测试专家-GUIAgent方向、千问C端事业群-AIOps研发专家-运维智能体方向 等 4 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="2RciQNsEmGGcNHDoKLwSmB"><span class="role-name" data-page-node-id="0cdBjjLOqJSPD0hF3Abi2G">后端与业务工程方向</span><p data-page-node-id="iHqNIOYuQihG3wxzK7dM6D">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：通义实验室-资深系统架构师-AIOS（AI 操作系统）、通义实验室-大模型应用后端工程师-北京/杭州 等 3 个岗位。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="dIdoC2cj9xHHBaMDKzBucA"><span data-page-node-id="3NUxdpMO8FG9hHoIqdJadz">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c4" data-page-node-id="ISjnwLTFFE8Tp451VMCMvv"></span><span class="team-jobs-arrow" data-page-node-id="jvH3S1TvLKWL0iNclzKoK4">→</span></button>
+      </article>
+      <article class="team-card" data-city="hangzhou beijing" data-company-open="c5" tabindex="0" data-page-node-id="AxsqC9JguvE55rkmE8O2nF">
+        <div class="team-head" data-page-node-id="P7Ai8ooyKFRi4ijmqiRGQk">
+          <span class="team-index" data-page-node-id="GlzywMo4BSiycfSVyeJoA6">05</span>
+          <div class="team-id" data-page-node-id="BcoS72zNB0mTkgV0y5PKZb"><h3 data-page-node-id="IOy0MgSyeL0V6ZywYFMVlj">DeepSeek</h3><span class="team-city" data-page-node-id="99YINy307bURV3ybGBXtbH">杭州 · 北京</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="Bc54yngLa3fIGZr6mA3Tmm">
+          <li class="role-item" data-page-node-id="DDiQsyUEzpfCsHteEGPPZA"><span class="role-name" data-page-node-id="Ae66W3VgIVbvO7vcur7rmH">客户端与前端方向</span><p data-page-node-id="pTYztMChe6JBFZAt2tw2SU">负责 AI 应用在端侧和 Web 侧的工程落地，关注交互体验、性能与跨端一致性，有复杂客户端架构经验。 目前在招：全栈工程师、搜索*全栈工程师 等 6 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="qsXy3SEfkDp7JRZYkFrC01"><span class="role-name" data-page-node-id="C5EJJgtRZzFKJeFsSAGV9N">Agent 与应用算法方向</span><p data-page-node-id="NY9ikKrkdBDuWL261NNvhj">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：Agent数据评测专家、Agent基础设施工程师 等 5 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="BkPWn0Su6crYr9kNwHOYRY"><span class="role-name" data-page-node-id="Uj27CjdGL0WySfB7QwUKJm">推理与 Serving 方向</span><p data-page-node-id="vAEXFiE75Dic0535xlGAo2">负责推理引擎、KV Cache 复用、量化与流量调度，关注首字延迟、吞吐和单 token 成本，有线上高并发服务优化经验。 目前在招：推理框架方向(杭州)、负载均衡(杭州) 等 4 个岗位。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="7TsyjhsDyUg0TJEh9VwEKl"><span data-page-node-id="TVubHeS5h4zxm38CjwjmLj">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c5" data-page-node-id="iy2eAGQ0wYvevFIamEb0n0"></span><span class="team-jobs-arrow" data-page-node-id="b0IGA1JbqdWqsDhXOwbCyb">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai beijing" data-company-open="c6" tabindex="0" data-page-node-id="w8me2ZLjZNzOSPbAKMWKnU">
+        <div class="team-head" data-page-node-id="d5DmLvxfkXRHjIvEmL1mFv">
+          <span class="team-index" data-page-node-id="nCxkN2BeDsJgcjpWcmHAiz">06</span>
+          <div class="team-id" data-page-node-id="JICLHJY5RGdzJuLomH3EnC"><h3 data-page-node-id="Z6aV0ytfDYGOJvSDoGHGYJ">B站</h3><span class="team-city" data-page-node-id="UEDWL1i9CNq8S0xFwlPW4r">上海 · 北京</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="odgBrnX2J77XznQChw0Zf5">
+          <li class="role-item" data-page-node-id="5xnQkPcylRjzeXAiNnmB56"><span class="role-name" data-page-node-id="0UkW6YALNs62cbcyNndHLt">AI Infra 与集群方向</span><p data-page-node-id="X1bPjywCP0gxuSCipezweq">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：训练 infra、企效-后端平台负责人 等 12 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="7jcccRhQGtuIC4HBInyY1B"><span class="role-name" data-page-node-id="aKF4v6D2m0dstBZAPUkFqs">后端与业务工程方向</span><p data-page-node-id="rGfiKB0FKsGZAxxaWH7MmA">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：业务架构师负责人、技术VP 等 4 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="L5MmJGshyfmD3GeDmVUNZ4"><span class="role-name" data-page-node-id="s1NqdnxNtTUPvCi6HbVInh">推理与 Serving 方向</span><p data-page-node-id="rNeMu5Ye2tpAc5SrseWt5M">负责推理引擎、KV Cache 复用、量化与流量调度，关注首字延迟、吞吐和单 token 成本，有线上高并发服务优化经验。 目前在招：推理infra、大模型推理平台开发工程师 等 3 个岗位。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="R2Eq5asd2a0gkOqIcub9et"><span data-page-node-id="dnCDNEVjSFaF4ffZkpf05L">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c6" data-page-node-id="jPD3IhFMcCxxCXQ8ENlGWM"></span><span class="team-jobs-arrow" data-page-node-id="Wo8qvLpWdbnOxN5hLVSipp">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai beijing" data-company-open="c7" tabindex="0" data-page-node-id="yHVKQlG6uu0pFFh0DFyryQ">
+        <div class="team-head" data-page-node-id="XLAydvBMJuPJDQ56Cc6TnU">
+          <span class="team-index" data-page-node-id="5g3eo3cKGqAAckD14jOkUO">07</span>
+          <div class="team-id" data-page-node-id="GUqruF85tsv26UwEh4EfRe"><h3 data-page-node-id="pKKIyTqWtlSD57i928iGPH">MiniMax</h3><span class="team-city" data-page-node-id="LEjyLlcaBAe9UOcwmZsAo4">上海 · 北京</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="VS9XzL0XguMcGHBcE17CGV">
+          <li class="role-item" data-page-node-id="hWzW7EPG4rpHIDeTJkWDGW"><span class="role-name" data-page-node-id="EIF6PsofE7angd2faTGFQD">AI Infra 与集群方向</span><p data-page-node-id="BuxTnW0fzRUe3O6JwulP1L">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：AI infra 平台研发、Top Infra 等 5 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="eJ7etKhDTz27p3yGbjBZae"><span class="role-name" data-page-node-id="hyT5UdPT6FRIhy8uxoLwWf">客户端与前端方向</span><p data-page-node-id="UwQ2OtGo0KFLOINlX1GiSK">负责 AI 应用在端侧和 Web 侧的工程落地，关注交互体验、性能与跨端一致性，有复杂客户端架构经验。 目前在招：前端或全栈开发、工程招聘专项（前端） 等 4 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="lZrwWvVmkZN9ADkx9Tars3"><span class="role-name" data-page-node-id="cq7I1DZdEkSvayrp5T6AYZ">数据与数据工程方向</span><p data-page-node-id="VICHSoa4wFIjSlOCyHxa1d">负责训练语料和业务数据的采集、清洗、去重与配比，搭建数据质量和追踪链路，有大模型数据全链路建设经验。 目前在招：大模型数据链路工程师、数据管线leader。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="TGEUqYI1hNFzHTEgYQOhaX"><span data-page-node-id="jEoIwF6gHcOdwV063G0l85">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c7" data-page-node-id="EMIDbwgsZJafD4rTjYlyDF"></span><span class="team-jobs-arrow" data-page-node-id="0pX8BtNDVNzv5Lo4Rwhbgk">→</span></button>
+      </article>
+      <article class="team-card" data-city="shenzhen" data-company-open="c8" tabindex="0" data-page-node-id="ThVpnXcMw82d4AXLK2jcTm">
+        <div class="team-head" data-page-node-id="wXk3uiu8sWywAG5YUFBKAZ">
+          <span class="team-index" data-page-node-id="cDn498zXzvpPQviiFcetIC">08</span>
+          <div class="team-id" data-page-node-id="sbdVpydXwY9cOxEtBfWGl8"><h3 data-page-node-id="Ws299XNGj0gXhpdQ2xsSzG">沃尔玛</h3><span class="team-city" data-page-node-id="NZXHFUyKwCvCK64R32A0Fh">深圳</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="nhXrViApPa4wB29oo2p1Tu">
+          <li class="role-item" data-page-node-id="zNaQE4BiP5YJsCumz9cqYl"><span class="role-name" data-page-node-id="uQcfckUGjIP1MRy1AAFTH3">运维与 SRE 方向</span><p data-page-node-id="XEu9kURPmud0PUij1miKyi">负责服务稳定性、发布流程和监控告警体系，关注故障定位效率与容量规划，有大规模线上系统运维经验。 目前在招：SRE总监、DevOps高级运维开发工程师 等 5 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="HwCtFrpcHe5BLcHarmDDff"><span class="role-name" data-page-node-id="f6YtDJx6On3UKzS9xbX4Lh">后端与业务工程方向</span><p data-page-node-id="0w2uUJVFdQGkL8cU4gBQh1">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：公有云架构师、高级windows 工程师 等 5 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="o2FoI0rV0duoXBiIOxkwKm"><span class="role-name" data-page-node-id="Dhm6HqXJvWXoFEDVsoeB1B">AI Infra 与集群方向</span><p data-page-node-id="LOViP8OQV5FEWB5JFFb23m">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：云原生工程师、高级网络工程师 等 3 个岗位。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="gEqncoVTHUGDhgZSBCNbGy"><span data-page-node-id="cenWqTC5TpHl5oEAKKsaFf">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c8" data-page-node-id="jFJFT2mLCewfbzZgqWP7e1"></span><span class="team-jobs-arrow" data-page-node-id="VmsCXxE9z5brUpjIHBJJQ7">→</span></button>
+      </article>
+      <article class="team-card" data-city="beijing shenzhen shanghai" data-company-open="c9" tabindex="0" data-page-node-id="TH9CBFsbMYEpgn2g7pw6PV">
+        <div class="team-head" data-page-node-id="euYvZ9BKUEIEfiTDrl6YLY">
+          <span class="team-index" data-page-node-id="pB0jAyjjFV23A3YsPQjpGz">09</span>
+          <div class="team-id" data-page-node-id="AmxmKOayOW0kZAN4fsvYC3"><h3 data-page-node-id="CiqyBDsPbX43xHVAEp9IEg">naive AI</h3><span class="team-city" data-page-node-id="PTbpqu54LS2xA1oa1D1IOe">北京 · 深圳 · 上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="PHlJH2QGsI7EBN2TVsyCNj">
+          <li class="role-item" data-page-node-id="F0ThyvB7RVmXarWBMYbhXj"><span class="role-name" data-page-node-id="A5qqT9cA0Aj6ppxWx3Wm0Y">数据与数据工程方向</span><p data-page-node-id="3VNVGiKb4HRAlRMaFEMW7q">负责训练语料和业务数据的采集、清洗、去重与配比，搭建数据质量和追踪链路，有大模型数据全链路建设经验。 目前在招：爬虫后端开发工程师、爬虫开发工程师 等 4 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="8FGxPxD8ONVBThC0aiS1mw"><span class="role-name" data-page-node-id="8rnwM0wztumYhhrPA53Sis">推理与 Serving 方向</span><p data-page-node-id="7nmEUpHSRBiZJoiUEEEEXZ">负责推理引擎、KV Cache 复用、量化与流量调度，关注首字延迟、吞吐和单 token 成本，有线上高并发服务优化经验。 目前在招：Al Infra推理系统专家、AI infra 推理系统专家。</p></li>
+          <li class="role-item" data-page-node-id="a1CjldSh4SsJUIdNs2GMpX"><span class="role-name" data-page-node-id="ND8CG6u0MhqlbBO9jRciVI">Agent 与应用算法方向</span><p data-page-node-id="UEhE0R7u9vQW3cBYI8GtoC">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：推理框架负责人(AgentRL训练方向)、Agent Harness系统算法专家。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="3HravJqylCk9jW4SbHFCiL"><span data-page-node-id="TYFnPTeM0lJvy0OiogLSTU">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c9" data-page-node-id="EhRTaRgRUQ5FvXRpDuii4s"></span><span class="team-jobs-arrow" data-page-node-id="dFI5jl2Vj5mNe1NHo3rcsZ">→</span></button>
+      </article>
+      <article class="team-card" data-city="beijing shenzhen shanghai" data-company-open="c10" tabindex="0" data-page-node-id="Mlo8MLGRwCnwdUqFWnWouO">
+        <div class="team-head" data-page-node-id="slEpR1sjvq5XMUNiCYzymw">
+          <span class="team-index" data-page-node-id="X3xRg9gsDvUMFADrUFmLoA">10</span>
+          <div class="team-id" data-page-node-id="NLMu76zsYNsPbokPFYd6k6"><h3 data-page-node-id="GPfPJn5m5tp2pZ4JkTzqIR">虾皮</h3><span class="team-city" data-page-node-id="Q0GSx1G4NY4OT5Ardpnj2Z">北京 · 深圳 · 上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="7Vr5REOoExS3CfDDgbigHE">
+          <li class="role-item" data-page-node-id="Dy5A1lCb2XMVPpD2raq57l"><span class="role-name" data-page-node-id="3u1FChWs6iZmRIkeUmC9nV">Agent 与应用算法方向</span><p data-page-node-id="AEnaDagLJyPTgWg9kPyJme">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：云端Agent、数字工程师团队 等 5 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="o1BF89BfGlEBfidexOMSdY"><span class="role-name" data-page-node-id="IzJclsuoVnKBu5toKl5H2h">评测与质量方向</span><p data-page-node-id="i3DKNTFYGCkCczdHdGsYhc">负责离线榜单、人工标注与线上灰度评测口径对齐，关注评测失真和效果归因，有评测基建搭建经验。 目前在招：AI评测负责人、【LLM】LLM-评测资深算法工程师。</p></li>
+          <li class="role-item" data-page-node-id="NH4DtYdmNpw04Rg8lQtlmW"><span class="role-name" data-page-node-id="H5DCrA7Azny4Nz6wXdgkmG">后端与业务工程方向</span><p data-page-node-id="bJUuBZmfk3B2eOWThLsLEG">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：工程负责人、【AI】AI项目后端工程师。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="0P7spfeiqJyzKaetcyP6Dn"><span data-page-node-id="cU7DkVDAWqQGnerTAO1HZX">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c10" data-page-node-id="0c234fNSmBGOllE8YrGCgW"></span><span class="team-jobs-arrow" data-page-node-id="ENV8WgNW5ddqsRFSvM8YQV">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai beijing hangzhou shenzhen" data-company-open="c11" tabindex="0" data-page-node-id="DFNfdHyr4HUwxlN9ZmCjXJ">
+        <div class="team-head" data-page-node-id="tQOyrsLHrw0aFcvMsZ07sl">
+          <span class="team-index" data-page-node-id="J6pdQ33gHBCvpVjGGC7CFw">11</span>
+          <div class="team-id" data-page-node-id="LkSCAgJyGw3gdEwd9zHU3I"><h3 data-page-node-id="DuSRRDr7JxTWutoIWHVkGj">字节跳动</h3><span class="team-city" data-page-node-id="ntYNMNTtDdCY8luV6PwRPi">上海 · 北京 · 杭州 · 深圳</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="O5SNmFX3kdminbEXrYkzjX">
+          <li class="role-item" data-page-node-id="ZCBddga8ZcJt63EtVEp5Hc"><span class="role-name" data-page-node-id="GLbuxjLonTjiPyhkB4BbDL">Agent 与应用算法方向</span><p data-page-node-id="5o4T1x8Lm3mWGpchDxfRdy">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：Agent高级技术专家-智能创作、AI Coding研发工程师-抖音AI。</p></li>
+          <li class="role-item" data-page-node-id="sNC2Nw1GhbTXbEJfXlY0n2"><span class="role-name" data-page-node-id="zKm7lUhXwPvvaZpprZQagS">数据与数据工程方向</span><p data-page-node-id="gcYvAbyyOh5G3ur6iOdDL4">负责训练语料和业务数据的采集、清洗、去重与配比，搭建数据质量和追踪链路，有大模型数据全链路建设经验。 目前在招：模型数据L5、数据科学。</p></li>
+          <li class="role-item" data-page-node-id="eaKnQkGph2IV5fr1djbPNM"><span class="role-name" data-page-node-id="6AxlCLw2uxo2NbkvwaQrit">AI Infra 与集群方向</span><p data-page-node-id="aNgjngrKfAJWAzjqQkjeKJ">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：平台架构负责人/架构师-Data、Seed-foundation。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="pbm0gajc6KJhscImqArVWL"><span data-page-node-id="LW4PBvDmIVIX4fWZNm9hCp">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c11" data-page-node-id="bCTt6FYld1hBKXUDzWHfCk"></span><span class="team-jobs-arrow" data-page-node-id="zNPASKcwa4bGncdKiICkj0">→</span></button>
+      </article>
+      <article class="team-card" data-city="beijing shanghai" data-company-open="c12" tabindex="0" data-page-node-id="KiSYcI3hBzpfaMyPFKcJSj">
+        <div class="team-head" data-page-node-id="MFDnqi7TgcbKIz1SMaBoEj">
+          <span class="team-index" data-page-node-id="jppUm6bDvL9rbQLdGxrjc9">12</span>
+          <div class="team-id" data-page-node-id="BPZA6n2TKk8FHMAqhHDCjK"><h3 data-page-node-id="LjEu6gnxV9syFqKCBTdPg1">BJAK</h3><span class="team-city" data-page-node-id="0he6BARZwJnf7mrbHZpBMt">远程 · 北京 · 上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="hArmQGG8sArQJaUDd0ugYS">
+          <li class="role-item" data-page-node-id="DXfHcS6KiJEC0gXuMoRSQJ"><span class="role-name" data-page-node-id="hCdrDqWoHdMA6nb64iC0pD">AI Infra 与集群方向</span><p data-page-node-id="QmBUowYek9KIzqQEKk5BxU">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：工程应用副总裁、机器学习工程师 等 7 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="fCpCa3DyHyRH6mwWovOyDY"><span class="role-name" data-page-node-id="fg6OFsscORAXmQPb3jMWaR">客户端与前端方向</span><p data-page-node-id="0GbW3XcjMqcB17WeIHeI6s">负责 AI 应用在端侧和 Web 侧的工程落地，关注交互体验、性能与跨端一致性，有复杂客户端架构经验。 目前在招：安卓软件开发工程师、桌面应用程序开发工程师 等 3 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="WuZ7qpu3xnLIk8Cv5ecTuS"><span class="role-name" data-page-node-id="MUXuihX28eOkNF79M8chFM">后端与业务工程方向</span><p data-page-node-id="yk9q4We61nZGVdAuPHLmoa">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：人工智能后端工程师。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="9a75KleXuNYeoVoQPUclv0"><span data-page-node-id="8k6RLiLF3lDdCZBTQu2jYd">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c12" data-page-node-id="WNEethKpV1lInEwMxDXfNb"></span><span class="team-jobs-arrow" data-page-node-id="RGXdsrFhHhr1EwSW9RYY7g">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai hangzhou" data-company-open="c13" tabindex="0" data-page-node-id="C6sC0TEEPsCZje2qDGYtKJ">
+        <div class="team-head" data-page-node-id="lEMRoTROyBGF8UziTMBBRM">
+          <span class="team-index" data-page-node-id="EwOOBe1tXEHdrIbLjLgtsl">13</span>
+          <div class="team-id" data-page-node-id="p0bAaA43oZPREjNPoxWmz7"><h3 data-page-node-id="gAoFkCzIVb3pB7kWu34hMN">得物</h3><span class="team-city" data-page-node-id="7TvjMwvu6l7lWcgenZVSNz">上海 · 杭州</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="Ed6jrlgN4Dd9NfzRTxCaN4">
+          <li class="role-item" data-page-node-id="uSvTcM0OnRNeciSVJR1zBS"><span class="role-name" data-page-node-id="YVchwIxHYkhASAlh1PGbNC">AI Infra 与集群方向</span><p data-page-node-id="dC0LcoUz7poD9AA8TYMG38">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：交易平台技术专家（出价库存、订单结算、营销定价、寄存仓储、逆向履约）、交易平台技术专家（商家招商入驻） 等 5 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="hQq0VCTiUICdOxS0YInpRQ"><span class="role-name" data-page-node-id="ucQsTcNf9xssgfJDJyQxex">后端与业务工程方向</span><p data-page-node-id="mmznGtATDR6GhqRz7Z1rcw">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：Java/C++技术专家（社区推荐）、Java技术专家(搜索） 等 3 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="AWceI0rqHxMp0xu9AVZ8EB"><span class="role-name" data-page-node-id="dVZLf2tGtStj5H5EpvYB1j">数据与数据工程方向</span><p data-page-node-id="cF3i1O0j6BF3U14l4qjaaG">负责训练语料和业务数据的采集、清洗、去重与配比，搭建数据质量和追踪链路，有大模型数据全链路建设经验。 目前在招：大数据实时计算开发-上海/杭州。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="ENerYvKlXZqqMByhWWxRRb"><span data-page-node-id="vTmlRbGBeKUz7I8y3eciYy">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c13" data-page-node-id="FRu3ip67fOsoy7KqOL5KZj"></span><span class="team-jobs-arrow" data-page-node-id="O9H0SwrHHbDd9EizuDVqhR">→</span></button>
+      </article>
+      <article class="team-card" data-city="beijing hangzhou shanghai" data-company-open="c14" tabindex="0" data-page-node-id="7T4lRPRlPl1uyP9OZnd70n">
+        <div class="team-head" data-page-node-id="oJ7Br1ylLeZxZTA8oumlVo">
+          <span class="team-index" data-page-node-id="MJAlJD85vS9FiGn8QaXdNC">14</span>
+          <div class="team-id" data-page-node-id="KBhPepXnSJUYt8AyHdEMEK"><h3 data-page-node-id="G9iQCW1CvRrR73SOydNsiM">滴滴</h3><span class="team-city" data-page-node-id="C0BAE1WCIe4LqrmYHHO90v">北京 · 杭州 · 上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="x0uWZBXhCrFS6QEoB9ijBo">
+          <li class="role-item" data-page-node-id="mt0F56to8B5W4IjHBMWSdg"><span class="role-name" data-page-node-id="8n44glk9ERrvp04hZpii9S">安全与对抗方向</span><p data-page-node-id="E2lVhOCzngu6PER18mGQWa">负责模型安全、内容对抗与逆向防护，关注绕过风险和合规边界，有安全攻防落地经验。 目前在招：风控、大模型、基础模型算法需求、支付风控技术负责人 等 4 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="lanuncvF6yeKK6AzxytZ17"><span class="role-name" data-page-node-id="JRUvWc3yK4FqUPdgOqMQfm">后端与业务工程方向</span><p data-page-node-id="UGB7JFGz8t8iBHfObezd2D">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：用增/营销 d8、搜推工程-国际出行。</p></li>
+          <li class="role-item" data-page-node-id="uMUjJYzx84zMCoLoIuDfnu"><span class="role-name" data-page-node-id="Bho5aJuEXIdqFefBsDKYxu">通用工程方向</span><p data-page-node-id="miPOkr7FcVOLYKBF6YjUCW">负责大模型相关工程系统的设计与落地，关注交付质量与迭代效率，有复杂工程团队协作经验。 目前在招：研效 -国际出行、资深研发工程师-特征。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="rFAFeLljTckKGoOcXaUxzM"><span data-page-node-id="89rTUH5LEGdfKPExCO79r8">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c14" data-page-node-id="T9OgQzmI7o0kohpEsxDa28"></span><span class="team-jobs-arrow" data-page-node-id="vj9Tb8hRerHiARmtyUkEEW">→</span></button>
+      </article>
+      <article class="team-card" data-city="hangzhou shanghai beijing" data-company-open="c15" tabindex="0" data-page-node-id="7XZUEq7LoGr7WQROU8ZMKW">
+        <div class="team-head" data-page-node-id="8WWloaBD6bFBmSHAuzOYoD">
+          <span class="team-index" data-page-node-id="nCmWpdLFeITFyJsILEPAWH">15</span>
+          <div class="team-id" data-page-node-id="NGINjjaQnNG0RotOsAPSeW"><h3 data-page-node-id="by8QFkLhdHLo2FbmvOI4tM">蚂蚁</h3><span class="team-city" data-page-node-id="GhGWxE0eWCb7GG2i30hhuI">杭州 · 上海 · 北京</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="XL293kfUzxgoGEqiTJ5prp">
+          <li class="role-item" data-page-node-id="5yunpSpNX6t8kIRp66amWJ"><span class="role-name" data-page-node-id="YTjTUV8FQwZx9HVmcCROxh">Agent 与应用算法方向</span><p data-page-node-id="mkRQC640C9SDGQM57q9h59">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：蚂蚁集团-智能体与大模型应用（知识工程方向）-杭州、AI应用工程师-证券 等 5 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="EyXV6OS58jC1ptFo2GLXfB"><span class="role-name" data-page-node-id="VKNn4afiJz7557abP6zpOS">后端与业务工程方向</span><p data-page-node-id="D7XBr4oN2uo1RZiUPDXR2L">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：蚂蚁集团-财富AI Lab-大模型应用架构师、财富AI Lab-大模型应用架构师。</p></li>
+          <li class="role-item" data-page-node-id="7jEzfEhF8BJTolLasoQHYl"><span class="role-name" data-page-node-id="HpkHdvWs1wp4ZjkriJesDD">AI Infra 与集群方向</span><p data-page-node-id="2jnRIvUFDpOyCwi1lUBAak">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：蚂蚁集团-财富AI Lab-大模型应用架构师（知识与工具平台方向）。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="RzZHRkMgdWkBj8ZNEJ9RhR"><span data-page-node-id="Qj1IqBhlPgqAfiDG60BFLz">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c15" data-page-node-id="2ZOol9HuDsc0YU8Tq2AkKT"></span><span class="team-jobs-arrow" data-page-node-id="XTrViiT5jzhhZBJ1XxcBYP">→</span></button>
+      </article>
+      <article class="team-card" data-city="beijing shanghai hangzhou" data-company-open="c16" tabindex="0" data-page-node-id="vStUmmiWoyiuo39AQcxQnO">
+        <div class="team-head" data-page-node-id="8io0O6nLyKvQUhog8xoSAO">
+          <span class="team-index" data-page-node-id="lrCIGQ2nPmJAcuDZCFAdrK">16</span>
+          <div class="team-id" data-page-node-id="T8HCzCuAdBdMGsdcYQkzCE"><h3 data-page-node-id="m4eSIGAJDYDkIBlk5lkAu7">希缇缇</h3><span class="team-city" data-page-node-id="sjS5E0sK8ev81nlMhkltGu">北京 · 上海 · 杭州</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="Cu2CmRJ4zZf9tsdZ1Y9A9p">
+          <li class="role-item" data-page-node-id="lKov4gdwjuNpSmw0il8hy4"><span class="role-name" data-page-node-id="0AIyLBC2UaAi0cHltkCStM">后端与业务工程方向</span><p data-page-node-id="SyOOOfRiqmcWwV6bAyiPXJ">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：服务端技术专家、资深技术专家 等 5 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="ICD9Dez7oBsqekRHzghK4A"><span class="role-name" data-page-node-id="K7BTWC7BBajiSBrvWVt6wZ">Agent 与应用算法方向</span><p data-page-node-id="co5zqkgFhMGd9daCnaQhIm">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：资深大模型应用开发工程师、大模型应用开发。</p></li>
+          <li class="role-item" data-page-node-id="MknwSjU5w0P8RuCz0ZWD1G"><span class="role-name" data-page-node-id="ibmnHpFn4ANOJ8ZBephmFY">AI Infra 与集群方向</span><p data-page-node-id="4Oqzp35ZCCDHXukGNDzkZM">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：资深机器学习工程师。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="iQG9wjDdizqjWDIuoBv8K9"><span data-page-node-id="DrSENP5wEuNhPMIBajNnzR">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c16" data-page-node-id="qgkDxyJ01CtrdpbzRecwJW"></span><span class="team-jobs-arrow" data-page-node-id="WNvpY8cw2B6MEWMnSKEK6d">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai beijing" data-company-open="c17" tabindex="0" data-page-node-id="jQOeGU0mCRn821msMNUwB5">
+        <div class="team-head" data-page-node-id="1WW8jBQGhSQbRN3CPrCBIi">
+          <span class="team-index" data-page-node-id="5Cg4x7R0ZYtmnNiiQS3mRX">17</span>
+          <div class="team-id" data-page-node-id="qsW0zmp0xfiFhtIEgbDmjJ"><h3 data-page-node-id="FFGGz3J803BgFFoVmBaClf">智元</h3><span class="team-city" data-page-node-id="dF8JIrLZQhdbBuKDWZiCN8">上海 · 北京</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="SjyfusTV62pAhFJu6fDp1W">
+          <li class="role-item" data-page-node-id="fHzHEriapz3J5a7Bp7QXA5"><span class="role-name" data-page-node-id="ybDE9RAVK1KHY1pThNHOJj">具身与机器人方向</span><p data-page-node-id="4M5u0CCEtw1KA9B4Kq38GT">负责具身模型的训练、仿真与端侧部署，关注训练效率和真实场景迁移，有机器人或具身智能落地经验。 目前在招：低空事业部 首席、具身智能算法工程师/专家（后训练Infra） 等 5 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="QfdJMiACPBEK6th5y7qx7M"><span class="role-name" data-page-node-id="W8YOg9VVyzdqg7TCT5UISw">AI Infra 与集群方向</span><p data-page-node-id="ufTdEaJiT52CsthkJ2QAvY">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：AI infra 工程师（训练方向）、AlInfra训练工程师。</p></li>
+          <li class="role-item" data-page-node-id="2GgiZ4iGjJFvkhV33Qjf0O"><span class="role-name" data-page-node-id="4pUkKJIGQq4WvjAsja9BfF">训练框架与分布式方向</span><p data-page-node-id="KaLvLzpcKxEfqBjhDQdCCp">负责大规模分布式训练框架、并行策略与算子优化，关注 MFU、断点续训和扩卡效率，需要有真实多卡集群上的落地经验。 目前在招：大规模分布式训练算法工程师/专家。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="WQ5An0UdLulrE5H1InwgGm"><span data-page-node-id="rm1EEUF13n1s2Jq8D7BLc7">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c17" data-page-node-id="izomyA8rJ3JNjN7COIUOnW"></span><span class="team-jobs-arrow" data-page-node-id="8enEDHWN9X544sBkUmEsKy">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai" data-company-open="c18" tabindex="0" data-page-node-id="8beecPF1U2zRaDstamfnsV">
+        <div class="team-head" data-page-node-id="ngz8v3qOpctp37gq5U4URc">
+          <span class="team-index" data-page-node-id="k0nAPYL3bYXIAdcNK46IoF">18</span>
+          <div class="team-id" data-page-node-id="FILfADoDwg0uKN6HzQiWRu"><h3 data-page-node-id="2Mo4RuWG66T0pdOwDuJCvq">OMGwow</h3><span class="team-city" data-page-node-id="17j8fATFz2mak1ydVvbSqy">上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="ScXaOtL7jch7xe73CCuZDJ">
+          <li class="role-item" data-page-node-id="w99awRwuGgsPuTGlyq1x05"><span class="role-name" data-page-node-id="S8gsL7xZH8qIKEYilsW24m">AI Infra 与集群方向</span><p data-page-node-id="3OOgEAakno2cSQMpFTsRDS">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：AI 研究，叙事智能⽅向、AI ⼯程，底层系统开发⽅向 等 3 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="Uk58vEEfY9c4HYfXExORXC"><span class="role-name" data-page-node-id="pbi2CB8CnaPXiO4jh2V9bX">通用工程方向</span><p data-page-node-id="VbrRq9EKZmtCDiAdOSoOLA">负责大模型相关工程系统的设计与落地，关注交付质量与迭代效率，有复杂工程团队协作经验。 目前在招：AI 研究，⽣成式 AI ⽅向、AI 研究，⻆⾊智能⽅向。</p></li>
+          <li class="role-item" data-page-node-id="ekXEghnkx7RiY47yTwy2S2"><span class="role-name" data-page-node-id="vPGh0lDk3hbjziM0HI5dDv">Agent 与应用算法方向</span><p data-page-node-id="r0w3IqqzLJj0wyszDQHHsA">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：AI 研究，Agent ⾏为⽅向。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="RwqQSL1QXv9bZcgXGDLpxh"><span data-page-node-id="uh3sZhOhJoPGYRW5Nki5Bg">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c18" data-page-node-id="DfEDpxLCIhNcJC8l0rAwiZ"></span><span class="team-jobs-arrow" data-page-node-id="zZFgYCSumEdD5HM69FV3om">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai beijing" data-company-open="c19" tabindex="0" data-page-node-id="MwHpWkL1aGXs9uIEE8rCjg">
+        <div class="team-head" data-page-node-id="7QKPMBg8LARBKAQWkjczxR">
+          <span class="team-index" data-page-node-id="6Olx3AAUNhbBbXBOuKDreu">19</span>
+          <div class="team-id" data-page-node-id="fdqKtoLUgak36NfnnOaCs3"><h3 data-page-node-id="CiROxs1wD3Lpam0kOFPizQ">ppio</h3><span class="team-city" data-page-node-id="ZQvr3QPv9Oe8aYbUPoCsE8">上海 · 北京</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="XM7wfuQd8mFfai1yUGuY6D">
+          <li class="role-item" data-page-node-id="mttNb3skG0rAyJco1uJvf0"><span class="role-name" data-page-node-id="NXU4yBskhnYBDov0ImHK8l">Agent 与应用算法方向</span><p data-page-node-id="ACB7QkbA21NaukzXDEjJWR">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：Agent 沙箱、Agent Sandbox 虚拟化/内核工程师 等 5 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="BJQ9UZPPNYE2qFctiGnsFU"><span class="role-name" data-page-node-id="H6VlUpRaGppok2OUbyGrSd">训练框架与分布式方向</span><p data-page-node-id="qEkKJOPCEzCpt9gLlv4rF7">负责大规模分布式训练框架、并行策略与算子优化，关注 MFU、断点续训和扩卡效率，需要有真实多卡集群上的落地经验。 目前在招：算子优化。</p></li>
+          <li class="role-item" data-page-node-id="ZRXFvsCpG7SlqhiDdXNnmn"><span class="role-name" data-page-node-id="WozqU7pAUbaDzWtcUCKrLI">推理与 Serving 方向</span><p data-page-node-id="K6oRDIi9gbs40C3bdTvoic">负责推理引擎、KV Cache 复用、量化与流量调度，关注首字延迟、吞吐和单 token 成本，有线上高并发服务优化经验。 目前在招：推理框架。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="2fYDWL63KvjjLj3IAobFi6"><span data-page-node-id="aa1Jw47SFpyH3nRilcDVCF">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c19" data-page-node-id="8GBMp6HF3bLLoD3QH08F8a"></span><span class="team-jobs-arrow" data-page-node-id="2fT2sAr7UmxAVBDWCEC0vL">→</span></button>
+      </article>
+      <article class="team-card" data-city="beijing shanghai" data-company-open="c20" tabindex="0" data-page-node-id="cf5Q15q2cWKKt4BcUoXepJ">
+        <div class="team-head" data-page-node-id="H0UKfnsC0RgUDwZBwB1yZU">
+          <span class="team-index" data-page-node-id="AmJzc5eDj2XPG8GWEeMz0Y">20</span>
+          <div class="team-id" data-page-node-id="pc1a7Vv5xNW6ODrQC4lznU"><h3 data-page-node-id="VIuBxmNMMEwtOxxvvlPHWO">快手</h3><span class="team-city" data-page-node-id="1TlzF6IUzWa2gvRUnSb5gm">北京 · 上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="SbuD9GwhmznNVwO6rbMwCa">
+          <li class="role-item" data-page-node-id="h5q9DcctvEzGLXChfwOlPo"><span class="role-name" data-page-node-id="BPYaARRWQQPEdq7frQzNqH">推理与 Serving 方向</span><p data-page-node-id="xvtUk7LhUiBmc5CYajGdSF">负责推理引擎、KV Cache 复用、量化与流量调度，关注首字延迟、吞吐和单 token 成本，有线上高并发服务优化经验。 目前在招：大模型推理优化工程师-【可灵AI专项】、大模型推理引擎研发工程师。</p></li>
+          <li class="role-item" data-page-node-id="Q5BAAP7AJJH33G7WvNrUva"><span class="role-name" data-page-node-id="LypZks6rcWk1KvMGwDbfw8">训练框架与分布式方向</span><p data-page-node-id="KjqgT6YC5TUd3Z3GITF686">负责大规模分布式训练框架、并行策略与算子优化，关注 MFU、断点续训和扩卡效率，需要有真实多卡集群上的落地经验。 目前在招：大模型训练框架研发工程师-可灵、大模型训练引擎研发工程师-【算法引擎部】。</p></li>
+          <li class="role-item" data-page-node-id="TKIhV9BhMrlXGYNsLKoGFi"><span class="role-name" data-page-node-id="JluUYF0pzSfVTiiKA5BACm">AI Infra 与集群方向</span><p data-page-node-id="fkIxOiZ2LpcDCLxBBtibRE">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：AI infra leader for搜广推、ai infra。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="As6Cy7CL46AIOULKzgRavO"><span data-page-node-id="eUhkWOOzKvS0EXuybJjpQP">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c20" data-page-node-id="pZEekmb3l1TM2LNAHKYISA"></span><span class="team-jobs-arrow" data-page-node-id="tBPqoblSvCnfOB5ELZzy3i">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai beijing hangzhou" data-company-open="c21" tabindex="0" data-page-node-id="JgN4XjJdojc4Jk3Q8C5SJw">
+        <div class="team-head" data-page-node-id="geCy6cpw6GnCDS1Ma3Tjjc">
+          <span class="team-index" data-page-node-id="9UiTh1Re67SX8T9NsDi2A3">21</span>
+          <div class="team-id" data-page-node-id="LcpLhCdkxmESzMLQoChIzM"><h3 data-page-node-id="CqKHLt8GJnLNqJeiXVOoaq">liblib</h3><span class="team-city" data-page-node-id="xJp4jL7fvEjhjQAwrFXjcw">上海 · 北京 · 杭州</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="GXyWJDsIKKGYUY9MIr440x">
+          <li class="role-item" data-page-node-id="U1BxwvjNjMW82fEHVJHsR2"><span class="role-name" data-page-node-id="DjKeHoH8DkpCmD16xQooEc">Agent 与应用算法方向</span><p data-page-node-id="4HjqAXSuqbY2FHy9OhkYbA">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：商业化负责人、maas平台负责人 等 3 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="DG4KcYfcmgDSUqnjZzm20f"><span class="role-name" data-page-node-id="z4pzt88iEdAzpn034bfU40">客户端与前端方向</span><p data-page-node-id="OFHz974eYHWYdaxjxz5JNK">负责 AI 应用在端侧和 Web 侧的工程落地，关注交互体验、性能与跨端一致性，有复杂客户端架构经验。 目前在招：全栈工程师-libTV(欢迎后端同学转型)、全栈工程师-libTV(欢迎前端、客户端同学转型。</p></li>
+          <li class="role-item" data-page-node-id="BX3OlHCnGuNQ2mzTv051zH"><span class="role-name" data-page-node-id="gIO1E9GtHDCAMUykGm6gcd">量化与交易系统方向</span><p data-page-node-id="5nG7J8AnEurvpL7sfbckoG">负责量化策略工程、交易系统低延迟开发和高可用架构，关注性能与稳定性，有高频或大规模交易系统经验。 目前在招：交易 支付leader。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="jeCkpP93QGFLUrVlgTlRiI"><span data-page-node-id="gb0pDzCVygHttIrFzitbmB">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c21" data-page-node-id="1lBB2kCI8qwTG2drv8al6l"></span><span class="team-jobs-arrow" data-page-node-id="kYbBqqVGYJHL2ODvkzXZUX">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai" data-company-open="c22" tabindex="0" data-page-node-id="QZxSY8MMsgurEeH5MAy7Dt">
+        <div class="team-head" data-page-node-id="k06yGZkGQzkjyXnpbhSdpd">
+          <span class="team-index" data-page-node-id="ksALNe2JgojgHTFahTjhRn">22</span>
+          <div class="team-id" data-page-node-id="dQFLV7R5RtxYwkTgZm79CV"><h3 data-page-node-id="5tOA9fn7dTeHb9Q8ZVFp09">量派量化</h3><span class="team-city" data-page-node-id="u7kZtV0dXGmmQz1UGUvCMk">上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="O5c3WWJ4NZK2r7wvjA8vmt">
+          <li class="role-item" data-page-node-id="hkGXorszeWRGSWbmEwTOUs"><span class="role-name" data-page-node-id="DAVDV0ReSYDrvpcYZ1ddAB">量化与交易系统方向</span><p data-page-node-id="0oENe72sqAL33HyWD8lozP">负责量化策略工程、交易系统低延迟开发和高可用架构，关注性能与稳定性，有高频或大规模交易系统经验。 目前在招：交易系统开发、量化开发工程师（高频方向）。</p></li>
+          <li class="role-item" data-page-node-id="MDZqD1IVEuQEKjycnUD2aC"><span class="role-name" data-page-node-id="QnECTsZ58gw7LQIcsnCKiO">AI Infra 与集群方向</span><p data-page-node-id="CSk2t937wKyLruyWOGGtU3">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：Infra基础架构工程师-SRE。</p></li>
+          <li class="role-item" data-page-node-id="hdUgHLrcKtpEV7fF9pcTsX"><span class="role-name" data-page-node-id="z8MDgAXp4GzDsKH2xNUxsF">后端与业务工程方向</span><p data-page-node-id="tQPlN82TGR5fM1wyhB5xH6">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：基础架构sre。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="TAUwz4NzBvtCvgRz2HQWwO"><span data-page-node-id="FvkFhUojFoYbE2wxxCqjBl">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c22" data-page-node-id="GsWsJnXIWbpXT5NCoJ5ZGO"></span><span class="team-jobs-arrow" data-page-node-id="DAPmvdMW6yUbqM6hsBkBvH">→</span></button>
+      </article>
+      <article class="team-card" data-city="shenzhen beijing" data-company-open="c23" tabindex="0" data-page-node-id="Nda9yRLwj75YIcj7A1IitG">
+        <div class="team-head" data-page-node-id="ekjBjo9lcn3W6rAbObLmjN">
+          <span class="team-index" data-page-node-id="6IKbHDgGXdqLZbqpBaFpdR">23</span>
+          <div class="team-id" data-page-node-id="1kvobtz3RjY2kV1917LBLG"><h3 data-page-node-id="5NW1gXNoMWlBGWjDSHBToR">腾讯</h3><span class="team-city" data-page-node-id="n0dT11N2IwEifGWYtZdq5T">深圳 · 北京</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="toZWPI7bBpBgAyfZxGkEuO">
+          <li class="role-item" data-page-node-id="mtHX5DdabqEMYbkwqGStdf"><span class="role-name" data-page-node-id="ZoSEG4fHGc3oF7ssqES2DY">推理与 Serving 方向</span><p data-page-node-id="LovhCS3lIVCYGBYWE31HZV">负责推理引擎、KV Cache 复用、量化与流量调度，关注首字延迟、吞吐和单 token 成本，有线上高并发服务优化经验。 目前在招：大模型推理、大模型推理GPU性能优化工程师(深圳）。</p></li>
+          <li class="role-item" data-page-node-id="5FFHXtXzIXX9bnOqkAIYx0"><span class="role-name" data-page-node-id="X9M8NFULqvvbX1xjQm4Hcq">Agent 与应用算法方向</span><p data-page-node-id="h3zPMPKBYUUSxpbXRxDY01">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：混元-大模型应用开发工程师(北京/深圳)、微信读书-大模型后台开发工程师(广州)。</p></li>
+          <li class="role-item" data-page-node-id="UQhCgt5jMGElJX3CfCRovr"><span class="role-name" data-page-node-id="lwF6b0LS1osb4byDyxJUmb">通用工程方向</span><p data-page-node-id="gt4peiiMVtZlNcZMeRyIdn">负责大模型相关工程系统的设计与落地，关注交付质量与迭代效率，有复杂工程团队协作经验。 目前在招：高级后台开发。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="D5phUx5cox6hL5ugjYH7G9"><span data-page-node-id="2aLGMDLc9k91oXv5tEuCs1">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c23" data-page-node-id="F3iwFdrOSpeAiHdlWpuQV0"></span><span class="team-jobs-arrow" data-page-node-id="OSwLFkVgU6yvCu7NkUCo4u">→</span></button>
+      </article>
+      <article class="team-card" data-city="hangzhou" data-company-open="c24" tabindex="0" data-page-node-id="MCXYs6QTAglQC1Qpuchk1U">
+        <div class="team-head" data-page-node-id="7AWhN3hsJIUrk3KxTvQjMJ">
+          <span class="team-index" data-page-node-id="38YzeGjSnoCLaIND4RDBBv">24</span>
+          <div class="team-id" data-page-node-id="5b9xPZNKrErgNxA2FlEEdF"><h3 data-page-node-id="6TAHba6agjya9mdHwInRX7">网易</h3><span class="team-city" data-page-node-id="rCiXsSj5H8B3BJ4SQrnSUf">杭州</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="xs4yq6X3LxGkYZIhHlnwAR">
+          <li class="role-item" data-page-node-id="lOnFF2DG2kJMKttaANOl9Z"><span class="role-name" data-page-node-id="yWPDdEbi6nrXTz9Xa9AXYb">客户端与前端方向</span><p data-page-node-id="AuepbVIFqExstgCAf744wG">负责 AI 应用在端侧和 Web 侧的工程落地，关注交互体验、性能与跨端一致性，有复杂客户端架构经验。 目前在招：资深全栈（小喇叭）、资深全栈。</p></li>
+          <li class="role-item" data-page-node-id="rWFTlhGTrzrUoh7oA3o3yA"><span class="role-name" data-page-node-id="rv8JCQJ7cDHRuHV5OVrcw2">后端与业务工程方向</span><p data-page-node-id="xZ6p5SkOnEqouE9EuAiF0u">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：JAVA开发专家（中台建设）、资深Java开发工程师/专家（税务）。</p></li>
+          <li class="role-item" data-page-node-id="gTmMGW0zIFknjtvTnAG1Ka"><span class="role-name" data-page-node-id="w8bv0DXldR951w2XG4FPfL">AI Infra 与集群方向</span><p data-page-node-id="DXsfhsgoztG6B5nqFwv2IH">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：Java技术经理/架构师（公技运维平台。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="azmioQ3LWTmXozAmSqJSK7"><span data-page-node-id="1IRnEwkG0Ebew1eHvj0LRG">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c24" data-page-node-id="VLWHmLt8a4OBdAILwevIie"></span><span class="team-jobs-arrow" data-page-node-id="JvY2rIw5ktqLYUeO5xo9h4">→</span></button>
+      </article>
+      <article class="team-card" data-city="beijing shanghai" data-company-open="c25" tabindex="0" data-page-node-id="iAqD0XiehDvWuSjRi4p3Qm">
+        <div class="team-head" data-page-node-id="njA0x2UYTy3uHDiDCSRlKk">
+          <span class="team-index" data-page-node-id="oQKYoag9F1CdtXldr32PAw">25</span>
+          <div class="team-id" data-page-node-id="syhZhh9vzDOdnyaPEJDHld"><h3 data-page-node-id="oGnRynDFnFudpxpyNk6bc0">曙光智算</h3><span class="team-city" data-page-node-id="cy3G1GWKIm5tDEbPrlM7WB">北京 · 上海 · 成都 · 天津</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="SdQFM6sx2FuiZvoiyr14m9">
+          <li class="role-item" data-page-node-id="UbBQPIPejPYLIoE7TeP6sG"><span class="role-name" data-page-node-id="hm6pP2xVuF6bWHKD7sfdCg">后端与业务工程方向</span><p data-page-node-id="T0xU1anHZbBJL2xc8D4qrD">负责大模型应用的服务端架构与业务闭环，关注高并发、可维护性和交付节奏，有中大型系统后端经验。 目前在招：AI芯片系统架构师、AI模型系统架构师。</p></li>
+          <li class="role-item" data-page-node-id="wTHm06XLNWIIGrqIqB0OUL"><span class="role-name" data-page-node-id="WHIHBB161AY0mvKKOV7kKe">AI Infra 与集群方向</span><p data-page-node-id="EAilhrMPRJlt5h5e5aHD43">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：AI集群系统架构师、人工智能服务平台架构师。</p></li>
+          <li class="role-item" data-page-node-id="ouH4va2kUAlU8netwKFLg9"><span class="role-name" data-page-node-id="j54Crx2mjEPsSVTdIxkBbY">Agent 与应用算法方向</span><p data-page-node-id="QmkybGRmg8FP8RhPDaY5OC">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：智能体平台研发架构师。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="5u5eGNBxilzNnWnv1jFu1S"><span data-page-node-id="GmwbGUHu1i59nHXX8X5DOJ">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c25" data-page-node-id="sWMFSHYgDs5BCudkbMwGjL"></span><span class="team-jobs-arrow" data-page-node-id="a2GTcjSY89FxTmcwOMcGEM">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai" data-company-open="c26" tabindex="0" data-page-node-id="S6dFP2EogmapB8cZupQEzw">
+        <div class="team-head" data-page-node-id="LG0StqkKFZH9Z97yzvJpv9">
+          <span class="team-index" data-page-node-id="dxRXYLCyeYxAR2Rj5MhNSz">26</span>
+          <div class="team-id" data-page-node-id="PAyXZYxMy6kh6nmYvS1v7a"><h3 data-page-node-id="wqPkkH6GiXM6dQtENQWbEU">Today AI</h3><span class="team-city" data-page-node-id="NVByedO4s1j9K5mLeY2EcJ">上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="5qVSto3qhP4Bw9i2DMzrpG">
+          <li class="role-item" data-page-node-id="e0k041EPPVOm1b1R1PDhlZ"><span class="role-name" data-page-node-id="RFMG7aDmizvWmGt7Fi0hjV">Agent 与应用算法方向</span><p data-page-node-id="OIxlMWVyP0X7vn3DBJUgL7">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：Agent 技术专家、高级技术专家、Agent 开发工程师 等 3 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="VMoO7F48EbYT6WqpJo2crh"><span class="role-name" data-page-node-id="849JdID8ZtpTK38GUsGsm8">安全与对抗方向</span><p data-page-node-id="9fB8qnnOq9js4iiRlFL4MC">负责模型安全、内容对抗与逆向防护，关注绕过风险和合规边界，有安全攻防落地经验。 目前在招：资深安全架构师。</p></li>
+          <li class="role-item" data-page-node-id="9YezA0KavQPLRY7wmOugW9"><span class="role-name" data-page-node-id="p3GBreMY0b88exiX9MPJiO">客户端与前端方向</span><p data-page-node-id="jIkFHA7XtuA3UtDVAOUC5i">负责 AI 应用在端侧和 Web 侧的工程落地，关注交互体验、性能与跨端一致性，有复杂客户端架构经验。 目前在招：鸿蒙。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="N6xHRSiCj0zLqZMILXYA8G"><span data-page-node-id="eWtudHy1up4jfgt2DqdCod">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c26" data-page-node-id="oDMVdbaI0sksakZll52aZQ"></span><span class="team-jobs-arrow" data-page-node-id="h9847qexW3YTpALF2QSNLK">→</span></button>
+      </article>
+      <article class="team-card" data-city="beijing shenzhen" data-company-open="c27" tabindex="0" data-page-node-id="09WXkmTHwBSKsJH7Mw6TxG">
+        <div class="team-head" data-page-node-id="ppnA5WcG45bxQC9fzBGy4w">
+          <span class="team-index" data-page-node-id="mt5N7DsHdCop4ChjCkFF8W">27</span>
+          <div class="team-id" data-page-node-id="URwpBatilDCCH8XKcFGqvN"><h3 data-page-node-id="goZYA5VongQbe7WOrv1Wjj">贝塔无限</h3><span class="team-city" data-page-node-id="n8nSfGTmu1800R0jlkGLhe">北京 · 深圳</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="mhK5eBQEe33PQzKfWBDQ9T">
+          <li class="role-item" data-page-node-id="s7w6E8LgeQPZy0nYJD1ggd"><span class="role-name" data-page-node-id="BLWpav6NNhEvecvoFiScM7">具身与机器人方向</span><p data-page-node-id="oTVfDID0mhGEf3kXUVUXt5">负责具身模型的训练、仿真与端侧部署，关注训练效率和真实场景迁移，有机器人或具身智能落地经验。 目前在招：机器人Agent OS工程师、具身智能数据Infra负责人。</p></li>
+          <li class="role-item" data-page-node-id="08UtsB3VVGChtF7o3DwEej"><span class="role-name" data-page-node-id="MrRT3KOVsAXAeodgLIphti">AI Infra 与集群方向</span><p data-page-node-id="gSx2gF97Wp6AA4Fhad17Sq">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：AI Infra运维/SRE工程师（含GPU调度）。</p></li>
+          <li class="role-item" data-page-node-id="K8TyR3hVhZaEehtHodDVQv"><span class="role-name" data-page-node-id="dmR67EA4dNqTEXwOx74Dbb">推理与 Serving 方向</span><p data-page-node-id="K3FUxOYuphoY25XwsvhATc">负责推理引擎、KV Cache 复用、量化与流量调度，关注首字延迟、吞吐和单 token 成本，有线上高并发服务优化经验。 目前在招：AI Infra 研发工程师（训练 + 仿真 + 推理综合型）。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="GcdfMx55hGXTxPSGMFEf0S"><span data-page-node-id="KDeBI6ECVNd8OhtG3Rqspl">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c27" data-page-node-id="QOAAdjPvIJLewO66rmFe7W"></span><span class="team-jobs-arrow" data-page-node-id="poJEs2cTpk27FLLZOgzygi">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai" data-company-open="c28" tabindex="0" data-page-node-id="09evt6C0QjRxYdZp8l6yRo">
+        <div class="team-head" data-page-node-id="dJjDS6TclJFoOTYsIbKDnz">
+          <span class="team-index" data-page-node-id="p6HhB7pXtTApw5WOThxOjH">28</span>
+          <div class="team-id" data-page-node-id="hz6Nv9A6fLw4aXLl3liotH"><h3 data-page-node-id="78akQ1dfdZc74jTWTmYerQ">动念</h3><span class="team-city" data-page-node-id="L5YcMe2QxOh2f89owr0BRB">上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="ayAmP5bnflgtxw4rut8Dmo">
+          <li class="role-item" data-page-node-id="SEL0BQX8wt3mSjfgHP731U"><span class="role-name" data-page-node-id="0w2IIsA5inBDHZDYmF7nRP">客户端与前端方向</span><p data-page-node-id="NIGVtI9BsLvCm80xUlT4nd">负责 AI 应用在端侧和 Web 侧的工程落地，关注交互体验、性能与跨端一致性，有复杂客户端架构经验。 目前在招：AI全栈、客户端。</p></li>
+          <li class="role-item" data-page-node-id="Q7gVGyXZmXWWGdxBdmuN4k"><span class="role-name" data-page-node-id="LSpOdZHPlZjPh6GBBayLBG">Agent 与应用算法方向</span><p data-page-node-id="PHGMKZsimIZuJo52054054">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：agent开发。</p></li>
+          <li class="role-item" data-page-node-id="5IhSDphdQK4gug3Icv5jEs"><span class="role-name" data-page-node-id="7eHRdWDBflTaFYWA74q5Zm">AI Infra 与集群方向</span><p data-page-node-id="EDhkeNFXdBUMUXHar0bzwr">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：AI infra。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="A7E2Abuw3kmXxTaF9pHGt8"><span data-page-node-id="QqCMnq0VM3lqpGEnRCw82v">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c28" data-page-node-id="FrwEOgV9K0fmweUaD2Qqcl"></span><span class="team-jobs-arrow" data-page-node-id="wvMqb4l2CpVkF2fcVMog1p">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai" data-company-open="c29" tabindex="0" data-page-node-id="iUjqAWhDUkI0diUstKCo6K">
+        <div class="team-head" data-page-node-id="xcjewSGMBepTPFKJ1uApWN">
+          <span class="team-index" data-page-node-id="UHJJdoEtuyCb8YMSp3k0vB">29</span>
+          <div class="team-id" data-page-node-id="K6R4I4fjQsV9ZDjDLyFPnD"><h3 data-page-node-id="oW7NTPYF89RBLl2d98YECG">金声玉亮AI&amp;鸿熵量化</h3><span class="team-city" data-page-node-id="ryh4fvKaT9fmek6Vb3EuW6">上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="NlBeGI6XwB9HB8JRU8DxSF">
+          <li class="role-item" data-page-node-id="MuXU355v0AI2ovpWXTjZDd"><span class="role-name" data-page-node-id="VpTpDwGY2CYXk2BIktGtPw">训练框架与分布式方向</span><p data-page-node-id="tCgLmqpEYp5ZCtIWvxX6CG">负责大规模分布式训练框架、并行策略与算子优化，关注 MFU、断点续训和扩卡效率，需要有真实多卡集群上的落地经验。 目前在招：megatron、RL 等 3 个岗位。</p></li>
+          <li class="role-item" data-page-node-id="WNLHy2cWVAdWUxwfV5t8tL"><span class="role-name" data-page-node-id="giUQy9WhoSRexGoVb85RpE">Agent 与应用算法方向</span><p data-page-node-id="WGDqYmKgIKWJSr5NQNKZey">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：agentic RL。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="FiFgoE1h38t84rdDMmkJou"><span data-page-node-id="g7TQLq9zgY1ZMTLy3g9JAe">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c29" data-page-node-id="7Wtyhh2tlPcC0lAqLoecCJ"></span><span class="team-jobs-arrow" data-page-node-id="qeinuEJ9H07xdg2EMKBhi1">→</span></button>
+      </article>
+      <article class="team-card" data-city="shanghai" data-company-open="c30" tabindex="0" data-page-node-id="j1UAKvIzNNm3AsoBDzMTSz">
+        <div class="team-head" data-page-node-id="QZjiA49NAwKjtPF2PQXWSA">
+          <span class="team-index" data-page-node-id="NADHcysCkVRHQKT1TCEPyL">30</span>
+          <div class="team-id" data-page-node-id="kH48TXAxWiUGDgKMInruNz"><h3 data-page-node-id="ZnlsqYSLr3DphLgWKh4luD">无限谷</h3><span class="team-city" data-page-node-id="pNWn5WE0qIfaNpI1SKtXNz">上海</span></div>
+        </div>
+        <ul class="role-list" data-page-node-id="bqGHgGM9zDmdGCrB31Pqlj">
+          <li class="role-item" data-page-node-id="CEQRb0kFnZvD219fda0qj7"><span class="role-name" data-page-node-id="9cnJ2SdZxpDjZtVuyS8JXR">AI Infra 与集群方向</span><p data-page-node-id="FNoQZiRw2kGs5MBMPkV7Kq">负责 GPU 集群调度、高速网络、存储与可观测体系，关注资源利用率和故障恢复，有大规模基础设施运维或平台建设经验。 目前在招：Aldatainfra工程师、Al infra工程师。</p></li>
+          <li class="role-item" data-page-node-id="BOMfCz08qrYMQYHsAi5nOy"><span class="role-name" data-page-node-id="kdtoWyTanfVBMoMHGBQCkG">Agent 与应用算法方向</span><p data-page-node-id="2m17FjrxcY7UOqvQXpt0Kg">负责智能 Agent 规划、工具调用、记忆模块、Prompt 优化与业务闭环，有 Agent 原型搭建、效果迭代、业务落地经验。 目前在招：Al agent工程师。</p></li>
+          <li class="role-item" data-page-node-id="2Dcf4oEnkBW3rbbZ29eyFj"><span class="role-name" data-page-node-id="xuIaVpF3CDIHKeoXayOuSK">数据与数据工程方向</span><p data-page-node-id="DwNOM0eazvyiKqnFsB2Use">负责训练语料和业务数据的采集、清洗、去重与配比，搭建数据质量和追踪链路，有大模型数据全链路建设经验。 目前在招：大模型数据工程师。</p></li>
+        </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true" data-page-node-id="nGqnpM7vt62Yo573r0P3st"><span data-page-node-id="nmzEyWSvRNotAXnYykCoMu">看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="c30" data-page-node-id="b6CMyWHwMoWCpgfjvXA3vJ"></span><span class="team-jobs-arrow" data-page-node-id="8NY7R9wTUQFQmjmVPQFtns">→</span></button>
+      </article>
+      <!-- TEAM-CARDS:END -->
+    </div>
+
+    <button type="button" class="others-btn" id="othersBtn" data-page-node-id="gPz2mvSVVERf91Sf4hCd08">
+      <span class="others-btn-icon" aria-hidden="true" data-page-node-id="DpQdbWCfPPtPpdo04mOGYu">✎</span>
+      <span data-page-node-id="MRbZelfIpIxjZVVpPZi0mz">还有一些其他团队也在招人</span>
+      <span class="others-btn-count" id="othersCount" data-page-node-id="MXcMzIHDKqf4zuU7LZEwEQ"></span>
+      <span class="others-btn-arrow" aria-hidden="true" data-page-node-id="T5DJohrOu0OKsv1PzKfx3m">→</span>
+    </button>
+
+    <p class="teams-note" data-page-node-id="eVRJ8YHvPTY6NBbbw14O1x">卡片里的方向画像按公开资料和职位表整理；在招岗位只放岗位名称、方向和地点，不放 JD、职级、薪资和人数。对接人、内部备注和谈薪信息一律不公开；具体分工、招几个人和最新进展，聊的时候按当时情况说。</p>
+  </div>
+</section>
+
+<section class="section alt" id="why" data-page-node-id="RHSI1EmhqQ6ilicZuzY4LK">
+  <div class="container" data-page-node-id="7sUjLyW8OoqskCRERP0nJz">
+    <svg class="sticker sticker--corner" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="GwUohf47lew7LQYG8mpcrh"><use href="#st-star" data-page-node-id="rwtUjfQVS9QgZEKpQXv9co"/></svg>
+    <svg class="sticker sticker--edge" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="Jw3bXFDECFkzSPBPpQmZ38"><use href="#st-heart" data-page-node-id="IGuZD12wj2HVPa8bzH4GJp"/></svg>
+    <div class="section-head" data-page-node-id="owxwPs6o1NOJ14icuO5OtN">
+      <span class="eyebrow" data-page-node-id="kE5JNA6syyFTSn8Fcs5avX">How We Talk</span>
+      <h2 class="section-title" data-page-node-id="ZA92ZLBljbLh9di2oHm3rl">聊的时候我在意什么</h2>
+      <p class="section-lead" data-page-node-id="U5diGOyJM33csGZtoDapK9">不喊口号，说说我实际怎么聊。</p>
+    </div>
+    <div class="grid grid-3 numbered" data-page-node-id="ATw90I8uhIJjEnuFBYQY8j">
+      <div class="card number-item" data-page-node-id="I6RVbl5NoS4buBYeFRSW8f">
+        <span class="num" data-page-node-id="Zh1nkxuuN3zUQN7EVuSyRr">01</span>
+        <h3 data-page-node-id="Vmlmr65svBmULM8wDm5vFV">从你负责的那一段聊起</h3>
+        <p data-page-node-id="mQepD3nf1JIBg7mKEazPzv">先听你做过什么、卡在哪，不拿岗位清单里的关键词套人。方向是这么聊出来的。</p>
+      </div>
+      <div class="card number-item" data-page-node-id="dkBC66Bx857AHtjRwALFpp">
+        <span class="num" data-page-node-id="gJZY8m3Bf3WayOTyWEFNia">02</span>
+        <h3 data-page-node-id="wWm9JA5byy1apkClbo3nEN">给能用的横向信息</h3>
+        <p data-page-node-id="DAFM8R7eDF82MJGFEQCHyF">同一个工程方向上，不同团队的做法和差别，包括不那么好看的部分，我会照实说。</p>
+      </div>
+      <div class="card number-item" data-page-node-id="FD6MGW6c8sGo11Uxagx5Fx">
+        <span class="num" data-page-node-id="OCFW7JiRcijfKmPKar8qPW">03</span>
+        <h3 data-page-node-id="1fkRqOAg7pu1mYJqGUbzF8">不合适会直说</h3>
+        <p data-page-node-id="1fj5AF7NoaOros63cLTrR8">不硬推，也不共享给第三方。可以先不透露姓名和现单位。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section connect" id="connect" data-page-node-id="mTT6RQz0xGa8ezH97DcPSA">
+  <div class="container" data-page-node-id="Km13TDUMWkBsZyycXFAtu5">
+    <svg class="sticker sticker--corner" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="nGecTEKEkJecfxV6gjKnFC"><use href="#st-sun" data-page-node-id="fQ5WFiHXSDHcPkwLep7I2q"/></svg>
+    <div class="section-head" data-page-node-id="8McyAzQN7XTyiMNRMgvbXF">
+      <span class="eyebrow" data-page-node-id="aXpmnWpi1VqLle0rLUDmTh">Say Hi</span>
+      <h2 class="section-title" data-page-node-id="LlfAn4qtPcomyVElzMTUqs">聊聊下一步</h2>
+      <p class="section-lead" data-page-node-id="W9v9JJKoMcDRg7939733bT">想看机会，或者只是想聊聊工程侧最近在发生什么，加个微信先聊起来就行。</p>
+    </div>
+    <div class="connect-box" data-page-node-id="iUhwvrO6I1ZGquC2Zc50Mf">
+      <svg class="sticker sticker--bubble sticker--float" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="FNpnvlUqrFDsoHAkDeJwBu"><use href="#st-bubble" data-page-node-id="0FOOUmatn9EBFJCQPl2NT0"/></svg>
+      <h3 data-page-node-id="BRHkCgD6vgZeiB0dBtEF9U">加个微信，先聊起来</h3>
+      <p data-page-node-id="1PIEqt4QpA6FOxm7f3eOio">点一下存微信号。想聊的时候发一句就行，聊你在做什么、接下来想做什么，不用附简历。</p>
+      <button type="button" class="email-btn" data-open-phone data-page-node-id="5oUZnGipSzIYEHGWTcRG4w">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-page-node-id="uZJejPwCUSDfRl0hCHYwgB"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.8-.8L3 21l1.9-4.6A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z" data-page-node-id="x7iuKwZs57OMdB1AhDmn4H"/></svg>
+        加微信聊聊
+      </button>
+      <p class="email-alt" data-page-node-id="IwQGEpCq31NXHIIOiVac6u">不方便加微信？也可以发邮件到 <a href="mailto:15915766517@163.com" data-page-node-id="qUCNAN0zjLNGzy14MnjRHe">15915766517@163.com</a></p>
+      <div class="wechat-row" data-page-node-id="nIOInWeyTAFNlL6yg4ri7M">
+        <span class="wechat-label" data-page-node-id="XYZyAP050F6wQjnOpuqt4w">微信 / WeChat</span>
+        <code class="wechat-id" data-page-node-id="fmS1icuGGLvKFtSuJQoUHA">tessa159</code>
+        <button type="button" class="copy-btn" data-copy="tessa159" aria-label="复制微信号" data-page-node-id="CniNkH1B26zGwuWrA9eEFr">复制</button>
+      </div>
+      <p class="wechat-hint" data-page-node-id="Gc7xwlBbxpBSbYGtL7C8x1">加的时候备注一句想聊什么就行。</p>
+      <div class="before-talk" data-page-node-id="yBQrfYZiPCP0X3l5IE803S">
+        <span class="before-talk-label" data-page-node-id="R98BPiMRZ3IQRcfABbFAMB">聊之前，可以先告诉我两件事</span>
+        <p data-page-node-id="ddT6zUvUcBgMuZFOrN6LJ3">你在做什么，接下来想做什么。不用附简历，也不用先说姓名和单位。</p>
+      </div>
+      <div class="principles" data-page-node-id="V3raMCAGb6VvnJsAjcKhfo">
+        <div class="principle" data-page-node-id="oYsFT9kbMFuOxPXJWDuEZ4"><span class="principle-mark" data-page-node-id="dozQ8dItqM1Y3JRRFaVD9S">✓</span><strong data-page-node-id="VA1tUPPeoMCDSt0o4OMWd2">照实说</strong><p data-page-node-id="yE3hlqIOjjKqZResglWUdP">方向和差异，包括不那么好看的部分，都照实讲。</p></div>
+        <div class="principle" data-page-node-id="21BFLzvbTZql2AdedHtrr8"><span class="principle-mark" data-page-node-id="0q2DxZz1GN7IqUMO6aoCCB">✓</span><strong data-page-node-id="k75B94kWJXg6eTyL1KuofP">不硬推</strong><p data-page-node-id="Fgpap96NHURhxrSZjOkR5I">不合适就直说，不劝你去做不想做的事。</p></div>
+        <div class="principle" data-page-node-id="dOQYxUknbvB31bYFUDpSao"><span class="principle-mark" data-page-node-id="A2yxyM4H8LhH5uqk4RYC30">✓</span><strong data-page-node-id="2COXwwdrqQ0MeYEWCF5hEw">不外传</strong><p data-page-node-id="WtvPgKZN0zqr4dSKXi9CqC">一对一聊，不共享给第三方，不写进任何公开列表。</p></div>
+      </div>
+      <div class="privacy" data-page-node-id="xUikQfrX84XCWWTKXkSFcP">
+        团队方向都来自公开资料和自己维护的职位表；页面上的在招岗位只放岗位名称、方向和地点，不放 JD、职级、薪资和人数，具体进展聊的时候按当时情况说。
+      </div>
+      <div class="connect-links" data-page-node-id="8wHlEoaO7KFm6AzKp15pKj">
+        信息窗口：<a href="#teams" data-page-node-id="iWFlSZCTAfoIhMKWBSjBYp">团队地图</a> · <a href="#focus" data-page-node-id="R4slJJltWo6bOgj5K2TxRG">工程方向</a> · <a href="#who" data-page-node-id="Ob8fxXbPJWZ71KOQ4Qt7wv">和谁聊</a> · <a href="#why" data-page-node-id="WHtNQzU4GRPNQADxaiyxkk">怎么聊</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" data-page-node-id="ebLJ63ETU8MtPGTDuaHkGy">
+  <div class="container" data-page-node-id="0Q8g0XzFWQ1UTX5gXXPzb2">
+    <svg class="sticker sticker--heart" viewBox="0 0 100 100" aria-hidden="true" data-page-node-id="rsiSAKz1r0VRwhVp5bKu9z"><use href="#st-heart" data-page-node-id="SHBg6hlyHhhA4qGFfHscEU"/></svg>
+    <p class="slogan" data-page-node-id="fEkIi51s3hFvWwXIZMZivL">先把方向聊清楚，再谈下一步。</p>
+    <span class="crayon-note" data-page-node-id="fCHkC99xB8F2Ttrrrks3pT">随时来聊，别有压力 :)</span>
+    <div class="footer-nav" data-page-node-id="5vONAAGbidm858eBQNyFOT">
+      <a href="#about" data-page-node-id="gicxMe0d51OXkkBSSq4lWJ">关于我</a>
+      <a href="#focus" data-page-node-id="1r1N5004fBbVdoymWV9wFu">关注方向</a>
+      <a href="#intro" data-page-node-id="KXUywH0cVsYRzhCViClBw2">自我介绍</a>
+      <a href="#who" data-page-node-id="ZsfVINTE9z00bGWNPVRCcC">和谁聊</a>
+      <a href="#teams" data-page-node-id="QvCdqx2uW7QYxekdWNFZkP">团队地图</a>
+      <a href="#connect" data-page-node-id="NpVXtzBT0E4JNauvuKDVj7">联系</a>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock" data-page-node-id="Iq0ApXoMrSNP9Sc5qJRoTb">
+  <div class="dock-panel" id="dockPanel" aria-hidden="true" data-page-node-id="3aB7SeJrtyEtMWRI02l7Dy">
+    <div class="dock-head" data-page-node-id="qi5Hd9AdBV20z8T83wDPKL">
+      <span class="dock-title" data-page-node-id="mR7SBpetqFbCz0OMUVGlF5">随手逛逛</span>
+      <button type="button" class="dock-close" data-dock-close aria-label="关闭" data-page-node-id="dmGJ2qzCYhESAmambGV73u">&times;</button>
+    </div>
+    <p class="dock-note" data-page-node-id="r7dcHBPDln2Drvu5bU2kVO">不用准备简历，先看看哪儿有意思 :)</p>
+    <div class="dock-links" data-page-node-id="XwtzR61IsClGl5pcp8UQA1">
+      <a href="#focus" data-page-node-id="QsbELYzWPEtWdHyXqFqyNg">看方向</a>
+      <a href="#teams" data-page-node-id="vRFg79KOJsCUuMLQgucBnx">看团队</a>
+      <a href="#intro" data-page-node-id="90CbmV5OXG7x8P8ypxrzaX">认识一下</a>
+      <a href="#connect" data-page-node-id="KLn5XPfzLa40YtJ9TfGfZp">怎么联系</a>
+    </div>
+    <div class="dock-actions" data-page-node-id="HFbHQ1K98FL99aAEyCucP7">
+      <button type="button" class="copy-btn dock-mini" data-copy="tessa159" data-page-node-id="HAAO1h3gf80UpbGfDBrg6y">复制微信</button>
+      <button type="button" class="dock-mini dock-mini-primary" data-open-phone data-page-node-id="A040jyrjpaDAqNNo6S1nV2">加微信聊聊</button>
+    </div>
+    <button type="button" class="dock-top" data-dock-top data-page-node-id="NIgkiPKvCn5rzSgWgM8FXQ">回到顶部 ↑</button>
+  </div>
+  <button type="button" class="dock-toggle" id="dockToggle" aria-expanded="false" aria-controls="dockPanel" aria-label="打开随手逛逛" data-page-node-id="pLt7aZkZet4jRTf8Q4TQzi">
+    <svg viewBox="0 0 40 40" aria-hidden="true" data-page-node-id="xYEvXwa0pKKpqVF9cFngFT">
+      <circle cx="20" cy="20" r="17" fill="#FFFFFF" opacity=".96" data-page-node-id="uYgUuhX8Hk8rQoUxUpP29e"/>
+      <path d="M10 26 C15 26 17 16 22 16 C27 16 27 22 32 22" fill="none" stroke="#7A3E5C" stroke-width="2.6" stroke-linecap="round" data-page-node-id="rXjBv7DGQH5qtZoMwRYMh8"/>
+      <circle cx="10" cy="26" r="2.6" fill="var(--sticker-accent, #E9A23B)" data-page-node-id="TMCCDFlRHxDJfIpn1r97WQ"/>
+      <circle cx="32" cy="22" r="2.6" fill="var(--sticker-accent, #E9A23B)" data-page-node-id="g8Ai0K0gcZd1Hd8rqxXkNh"/>
+      <path d="M10 32 H30" stroke="#7A3E5C" stroke-width="1.6" stroke-dasharray="3 4" opacity=".45" data-page-node-id="XnkQSVzxH8LFDff9ugHLdt"/>
+    </svg>
+    <span class="dock-tip" data-page-node-id="vbYTxyzBWNWKWiTsPHE5lw">聊聊？</span>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-page-node-id="pkmFLnxrSJwEwGt76GNHgh"></div>
+
+<div class="phone-modal" id="phoneModal" role="dialog" aria-modal="true" aria-labelledby="phoneTitle" aria-hidden="true" data-page-node-id="TjocMRF6x8qcUORZsN941j">
+  <div class="phone-backdrop" data-close-phone data-page-node-id="iVC4LWO8QhDWurTCFvJddR"></div>
+  <div class="phone-card" tabindex="-1" data-page-node-id="oCO8AuP4YBCwKn1qEoU1yj">
+    <button type="button" class="phone-close" data-close-phone aria-label="关闭" data-page-node-id="kF1vStb4gqWfBpSEf2F0ul">&times;</button>
+    <span class="phone-eyebrow" data-page-node-id="WFdHGRkophBDiHvrsuLnvH">SAY HI ON WECHAT</span>
+    <h3 id="phoneTitle" data-page-node-id="BAtBWCSCp2SiJZRl8l0m9L">加个微信，先聊起来</h3>
+    <p class="phone-lead" data-page-node-id="DkVXxcZEftFrFya3oxurgJ">存一下微信号，想聊的时候发一句就行，不用急着约时间。</p>
+    <div class="wechat-row phone-wechat" data-page-node-id="MUA7NxB4r45BI1McIH3mso">
+      <code class="wechat-id" data-page-node-id="72AzmpJESRstYZqVefBBG1">tessa159</code>
+      <button type="button" class="copy-btn" data-copy="tessa159" data-page-node-id="ycXKqltF1zgcdXVkrTBUAs">复制微信号</button>
+    </div>
+    <p class="phone-note" data-page-node-id="QEOilfR3eVw7GGoDsEl9HI">加的时候备注一句想聊什么就行。可以先不透露姓名和现单位，只聊方向；不用附简历。</p>
+  </div>
+</div>
+
+<div class="jobs-modal" id="jobsModal" role="dialog" aria-modal="true" aria-labelledby="jobsTitle" aria-hidden="true" data-page-node-id="Qauctkfe2QgPaK2W7IL0KN">
+  <div class="jobs-backdrop" data-jobs-close data-page-node-id="2LKUfZSnOy4N1YWLcLbDFr"></div>
+  <div class="jobs-card" tabindex="-1" data-page-node-id="xprxw7FEEBKhUAppu8nDCj">
+    <button type="button" class="jobs-close" data-jobs-close aria-label="关闭" data-page-node-id="hio8tt2dCOxmqhBKxvizWV">&times;</button>
+    <span class="jobs-eyebrow" data-page-node-id="gZA3VSx3q3qubbCad1ak1i">OPEN ROLES · 在招岗位</span>
+    <h3 id="jobsTitle" data-page-node-id="8Ej8hqnzoKaj84UiBpqP7w">在招岗位</h3>
+    <p class="jobs-lead" id="jobsLead" data-page-node-id="2d3GObbNAjiZRqqSpZT4ch">从职位表里挑出来的、现在还在招的工程岗位。</p>
+    <div class="jobs-search-wrap" data-page-node-id="yqo3YfZOiGAQuPSBKVEiZp">
+      <input type="search" class="jobs-search" id="jobsSearch" placeholder="搜岗位、方向或城市" aria-label="搜索岗位" autocomplete="off" data-page-node-id="15c8KwMjGe29KuOy5Ki8nF">
+    </div>
+    <div class="jobs-meta" data-page-node-id="Ohu6BAbigGMOjHtE03en1c"><span id="jobsMeta" data-page-node-id="eO6bMABlItLXCaZBoPnn5C"></span><span class="jobs-updated" id="jobsUpdated" data-page-node-id="mP59CVAAsqwkwtxwGNtFGz"></span></div>
+    <div class="jobs-list" id="jobsList" aria-live="polite" data-page-node-id="RhfGYr7uSM7BpC9GF66qEM"></div>
+    <div class="jobs-foot" data-page-node-id="mG8fQPKGDQfRJUtWLVxERO">
+      <span data-page-node-id="y1Sk5xz5UVEQsKXalhPdzc">看到感兴趣的，加我微信说一句岗位名就行</span>
+      <div class="jobs-wechat-row" data-page-node-id="byxvVzBtUsiAFHcccKYm2o">
+        <code class="wechat-id" data-page-node-id="jdXx3LNIlHEoTIze2E7pjG">tessa159</code>
+        <button type="button" class="copy-btn" data-copy="tessa159" data-page-node-id="llxFQ2GqENxuMy8ZHi1XtT">复制微信号</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/jobs.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
